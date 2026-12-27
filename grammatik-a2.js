@@ -61,6 +61,7 @@ GrammatikDaten.add([
       prompt: 'Ich habe gestern einen Film gesehen.',
       options: ['yí ge diànyǐng', 'wǒ', 'kàn le', 'zuótiān'],
       answer: ['wǒ', 'zuótiān', 'kàn le', 'yí ge diànyǐng'],
+      auch: [['zuótiān', 'wǒ', 'kàn le', 'yí ge diànyǐng']],
       hanzi: '我昨天看了一个电影。' },
     { type: 'typing',
       prompt: 'Hast du gegessen?',
@@ -117,6 +118,7 @@ GrammatikDaten.add([
         'Wǒ zài qù Zhōngguó.',
         'Wǒ qù Zhōngguó le.'
       ],
+      optDe: ['Ich war schon mal in China.', 'Ich bin nach China gefahren.', '(falsch gebildet)', 'Ich bin (inzwischen) nach China gefahren.'],
       answer: 'Wǒ qù guo Zhōngguó.',
       note: '`le` bezeichnet eine bestimmte abgeschlossene Reise, `guo` die Erfahrung an sich.' },
     { type: 'transformation',
@@ -182,7 +184,7 @@ GrammatikDaten.add([
         'Es gibt keinen Unterschied.'
       ],
       answer: 'Nach `zài` folgt einmal ein Ort (befinden), einmal ein Verb (Verlauf).',
-      note: 'Ort danach = „sich befinden“; Verb danach = „gerade dabei sein“.' },
+      note: '„Ich bin zu Hause“ gegen „Ich esse gerade“: Ort danach = „sich befinden“; Verb danach = „gerade dabei sein“.' },
     { type: 'transformation',
       prompt: 'Verneine: Wǒ zài kàn diànshì.',
       de: 'Ich sehe gerade fern.',
@@ -216,8 +218,9 @@ GrammatikDaten.add([
     '`Wǒ xiǎng qù Zhōngguó.` – Ich möchte nach China.\n\n' +
     '`yào` – will, werde. Entschlossener als `xiǎng`, oft mit festem Vorsatz.\n' +
     '`Wǒ yào qù Zhōngguó.` – Ich werde nach China fahren.\n' +
-    'Verneint wird `yào` **nicht** mit `bù yào` (das heißt „tu das nicht!“), sondern mit ' +
-    '`bù xiǎng`.\n\n' +
+    '**Vorsicht bei der Verneinung:** `bù xiǎng` ist das freundliche „ich möchte nicht“. ' +
+    '`bú yào` klingt schroff („ich will nicht!“) und ist an andere gerichtet ein Verbot: ' +
+    '`Bú yào shuōhuà!` – Nicht reden!\n\n' +
     '`néng` – können im Sinne von **möglich sein**: Umstände erlauben es.\n' +
     '`Wǒ jīntiān bù néng lái.` – Ich kann heute nicht kommen.\n\n' +
     '`kěyǐ` – dürfen, erlaubt sein.\n' +
@@ -249,10 +252,10 @@ GrammatikDaten.add([
       answer: 'néng',
       note: 'Hier verhindern äußere Umstände das Kommen – das ist `néng`.' },
     { type: 'errorCorrection',
-      prompt: 'Wǒ bù yào qù, wǒ hěn lèi.',
-      de: 'Ich möchte nicht gehen, ich bin müde.',
-      answer: ['Wǒ bù xiǎng qù, wǒ hěn lèi.'],
-      note: '`bù yào` heißt „tu das nicht!“. Den eigenen Unwillen drückt `bù xiǎng` aus.' },
+      prompt: 'Wǒ mǎi yào yí ge shǒujī.',
+      de: 'Ich will ein Handy kaufen.',
+      answer: ['Wǒ yào mǎi yí ge shǒujī.', 'Wǒ yào mǎi shǒujī.'],
+      note: 'Das Modalverb steht vor dem Hauptverb: `yào mǎi`, nicht `mǎi yào`.' },
     { type: 'sentenceOrder',
       prompt: 'Du solltest dich mehr ausruhen.',
       options: ['xiūxi', 'nǐ', 'duō', 'yīnggāi'],
@@ -318,6 +321,7 @@ GrammatikDaten.add([
         'Wǒ bǐ tā bù gāo.',
         'Wǒ gēn tā bù yíyàng.'
       ],
+      optDe: ['Ich bin nicht so groß wie er.', '(falsch gebildet)', '(falsch gebildet)', 'Er und ich sind verschieden.'],
       answer: 'Wǒ méiyǒu tā gāo.',
       note: 'Die übliche Verneinung des Vergleichs lautet `A méiyǒu B + Adjektiv`.' },
     { type: 'transformation',
@@ -376,9 +380,9 @@ GrammatikDaten.add([
     { type: 'multipleChoice',
       prompt: 'Du stehst draußen und siehst jemanden ins Haus gehen. Was sagst du?',
       options: ['Tā jìnqù le.', 'Tā jìnlái le.', 'Tā chūlái le.', 'Tā huílái le.'],
+      optDe: ['Er ist hineingegangen.', 'Er ist hereingekommen.', 'Er ist herausgekommen.', 'Er ist zurückgekommen.'],
       answer: 'Tā jìnqù le.',
-      note: 'Vom Sprecher weg: `qù`. Die vier Sätze heißen: `jìnqù` hineingehen · ' +
-            '`jìnlái` hereinkommen · `chūlái` herauskommen · `huílái` zurückkommen.' },
+      note: 'Vom Sprecher weg: `qù`.' },
     { type: 'errorCorrection',
       prompt: 'Tā huíqù jiā le.',
       de: 'Er ist nach Hause gegangen.',
@@ -396,7 +400,7 @@ GrammatikDaten.add([
       note: '`qù` wird zu `lái`, wenn die Bewegung auf den Sprecher zuläuft.' },
     { type: 'typing',
       prompt: 'Ich komme morgen zurück.',
-      answer: ['Wǒ míngtiān huílái.', 'Wǒ míngtiān huí lái.'],
+      answer: ['Wǒ míngtiān huílái.', 'Míngtiān wǒ huílái.'],
       note: '`huílái` – zurück zum Sprecher.' }
   ]
 },
@@ -436,7 +440,7 @@ GrammatikDaten.add([
   ],
   drills: [
     { type: 'fillBlank',
-      prompt: 'Wǒ kàn ___ le, zhè běn shū hěn hǎo. (Ich habe es zu Ende gelesen.)',
+      prompt: 'Wǒ kàn ___ le, zhè běn shū hěn hǎo. (Ich habe es zu Ende gelesen, dieses Buch ist sehr gut.)',
       options: ['wán', 'dǒng', 'jiàn', 'cuò'],
       answer: 'wán',
       note: '`wán` bedeutet „fertig, zu Ende“.' },
@@ -526,9 +530,9 @@ GrammatikDaten.add([
         'Tiānqì bù lěng.',
         'Tiānqì lěng ma?'
       ],
+      optDe: ['Es ist kalt geworden.', 'Es ist kalt.', 'Es ist nicht kalt.', 'Ist es kalt?'],
       answer: 'Tiānqì lěng le.',
-      note: 'Ohne `le` beschreibt der Satz nur einen Zustand, mit `le` dessen Eintreten: ' +
-            '„Es ist kalt geworden" gegen „Es ist kalt", „Es ist nicht kalt", „Ist es kalt?"' },
+      note: 'Ohne `le` beschreibt der Satz nur einen Zustand, mit `le` dessen Eintreten.' },
     { type: 'transformation',
       prompt: 'Drücke aus, dass du deinen Plan aufgibst: Wǒ qù.',
       de: 'Ich gehe hin.',
@@ -634,17 +638,17 @@ GrammatikDaten.add([
     '**Wo steht das Bindewort?** Vor **oder** hinter dem Subjekt, beides ist richtig:\n' +
     '`Yīnwèi tā bìng le, …` = `Tā yīnwèi bìng le, …`\n\n' +
     '**Weitere häufige Paare:**\n\n' +
-    '`bù dàn … érqiě …` – nicht nur … sondern auch\n' +
+    '`bú dàn … érqiě …` – nicht nur … sondern auch\n' +
     '`rúguǒ … jiù …` – wenn … dann (B1)\n' +
     '`xiān … ránhòu …` – zuerst … dann\n' +
-    '`yībiān … yībiān …` – gleichzeitig (B1)',
+    '`yìbiān … yìbiān …` – gleichzeitig (B1)',
   examples: [
     { pinyin: 'Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.', de: 'Weil es regnete, bin ich nicht gegangen.', hanzi: '因为下雨，所以我没去。' },
     { pinyin: 'Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.', de: 'Obwohl ich müde bin, freue ich mich.', hanzi: '虽然很累，但是我很高兴。' },
     { pinyin: 'Yīnwèi tā bìng le, suǒyǐ méi lái shàngkè.', de: 'Weil er krank war, kam er nicht zum Unterricht.', hanzi: '因为他病了，所以没来上课。' },
     { pinyin: 'Suīrán zhè ge cài hěn là, kěshì hěn hǎochī.', de: 'Obwohl das Gericht scharf ist, schmeckt es gut.', hanzi: '虽然这个菜很辣，可是很好吃。' },
     { pinyin: 'Wǒ xiān chīfàn, ránhòu qù gōngzuò.', de: 'Erst esse ich, dann gehe ich arbeiten.', hanzi: '我先吃饭，然后去工作。' },
-    { pinyin: 'Tā bù dàn huì Hànyǔ, érqiě huì Yīngyǔ.', de: 'Er kann nicht nur Chinesisch, sondern auch Englisch.', hanzi: '他不但会汉语，而且会英语。' }
+    { pinyin: 'Tā bú dàn huì Hànyǔ, érqiě huì Yīngyǔ.', de: 'Er kann nicht nur Chinesisch, sondern auch Englisch.', hanzi: '他不但会汉语，而且会英语。' }
   ],
   drills: [
     { type: 'fillBlank',
@@ -659,6 +663,7 @@ GrammatikDaten.add([
       note: '`suīrán` gehört mit `dànshì` oder `kěshì` zusammen.' },
     { type: 'multipleChoice',
       prompt: 'Was ist an `Yīnwèi xià yǔ, suǒyǐ wǒ méi qù` bemerkenswert?',
+      de: 'Weil es regnete, bin ich nicht gegangen.',
       options: [
         'Beide Bindewörter stehen gleichzeitig – im Deutschen wäre das falsch.',
         'Das Subjekt fehlt im ersten Teil.',

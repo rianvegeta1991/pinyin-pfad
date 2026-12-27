@@ -106,30 +106,58 @@
 
   /**
    * Eine Antwort verbuchen.
+   *
+   * Eine Einheit steigt **höchstens ein Fach pro Tag** – und nur, wenn sie neu oder
+   * fällig ist. Sonst triebe eine einzige Übungsrunde eine Lektion mit ihren sechs
+   * Aufgaben bis Fach 6, und sie käme erst nach einem Monat wieder.
+   * Ein Fehler zieht zwei Fächer ab, gerechnet vom Stand am Morgen: mehrere Fehler am
+   * selben Tag wiegen nicht mehrfach, aber auch nach einem Treffer zählt er noch.
    * @param {'gut'|'schlecht'|'nochmal'} bewertung – `nochmal` ist die
-   *        Selbsteinschätzung der Karteikarte („wusste ich nicht“) und wirkt
-   *        wie `schlecht`, zählt aber nicht als Fehler in der Trefferquote.
+   *        Selbsteinschätzung der Karteikarte und wirkt wie `schlecht`.
    */
   function bewerten(itemId, itemType, bewertung) {
+    var t = heute();
+    var neu = !progress[itemId];
     var p = progress[itemId] || (progress[itemId] = neuerEintrag(itemId, itemType));
+    var warFaellig = neu || faellig(itemId);
+    if (neu) p.neuAm = t;
+    if (p.tag !== t) {
+      p.tag = t;
+      p.stufeFrueh = p.srsLevel;
+      p.pensum = warFaellig;      // zählt fürs Tagespensum, freies Vorgreifen nicht
+    }
     p.seen = (p.seen || 0) + 1;
     p.lastReviewedAt = new Date().toISOString();
 
     if (bewertung === 'gut') {
       p.correct = (p.correct || 0) + 1;
       p.correctStreak = (p.correctStreak || 0) + 1;
-      p.srsLevel = Math.min(MAX_STUFE, p.srsLevel + 1);
+      if (warFaellig) {
+        p.srsLevel = Math.min(MAX_STUFE, p.srsLevel + 1);
+        p.nextReviewDate = tagPlus(ABSTAND[p.srsLevel]);
+      }
     } else {
       p.correctStreak = 0;
-      p.srsLevel = Math.max(0, p.srsLevel - 2);
+      p.srsLevel = Math.max(0, p.stufeFrueh - 2);
+      /* Fach 0 heißt „heute noch einmal“: Abstand 0, die Karte bleibt fällig. */
+      p.nextReviewDate = tagPlus(ABSTAND[p.srsLevel]);
     }
-
-    var abstand = ABSTAND[p.srsLevel];
-    /* Fach 0 heißt „heute noch einmal“ – das Fällige bleibt fällig, damit die
-       Karte in derselben Sitzung wiederkommt. */
-    p.nextReviewDate = abstand === 0 ? heute() : tagPlus(abstand);
     schreiben(K_PROGRESS, progress);
     return p;
+  }
+
+  /** Was heute schon vom Pensum weg ist – die Tageslimits rechnen damit. */
+  function heuteBilanz() {
+    var t = heute();
+    var b = { neuV: 0, neuG: 0, wdh: 0, erledigt: 0 };
+    Object.keys(progress).forEach(function (id) {
+      var p = progress[id];
+      if (p.tag !== t) return;
+      if (p.neuAm === t) { if (p.itemType === 'grammar') b.neuG++; else b.neuV++; }
+      else if (p.pensum) b.wdh++;
+      if (p.pensum && !faellig(id)) b.erledigt++;
+    });
+    return b;
   }
 
   /** Ist das Element fällig (oder überfällig)? */
@@ -163,8 +191,9 @@
   }
 
   /**
-   * Die Tagesauswahl: erst Fälliges, dann Neues bis zum Limit.
-   * Gibt Listen von {id, type, item} zurück – die Übungsformen wählt `uebungen.js`.
+   * Was heute **noch** ansteht: erst Fälliges, dann Neues bis zum Limit. Die Limits
+   * gelten je Tag, nicht je Aufruf – schon Erledigtes wird abgezogen, sonst füllte
+   * sich das Pensum nach jeder Sitzung wieder auf. Tagesziel = erledigt + offen.
    */
   function tagesplan() {
     var vPool = vokabelPool();
@@ -195,21 +224,32 @@
     faelligeV.sort(dringlichkeit);
     faelligeG.sort(dringlichkeit);
 
-    var limit = Math.max(0, einst.dailyReviewLimit | 0);
+    /* Heute schon geübt, aber noch nicht gekonnt: kommt immer mit und zählt nicht
+       noch einmal gegen das Limit. */
+    var t = heute();
+    function nochmal(x) { return progress[x.id].tag === t; }
+    function frisch(x) { return progress[x.id].tag !== t; }
+    var frischeV = faelligeV.filter(frisch);
+    var frischeG = faelligeG.filter(frisch);
+
+    var bilanz = heuteBilanz();
+    var limit = Math.max(0, (einst.dailyReviewLimit | 0) - bilanz.wdh);
     /* Fällige Grammatik hat Vorrang: es gibt viel weniger davon, und sie fällt
        sonst hinter der Vokabelmenge hinten runter. */
-    var wdhG = faelligeG.slice(0, Math.min(faelligeG.length, limit));
-    var wdhV = faelligeV.slice(0, Math.max(0, limit - wdhG.length));
+    var wdhG = frischeG.slice(0, limit);
+    var wdhV = frischeV.slice(0, limit - wdhG.length);
 
-    return {
-      wiederholungVokabeln: wdhV,
-      wiederholungGrammatik: wdhG,
-      neueVokabeln: neueV.slice(0, Math.max(0, einst.dailyNewVocab | 0)),
-      neueGrammatik: neueG.slice(0, Math.max(0, einst.dailyNewGrammar | 0)),
-      offenWiederholung: faelligeV.length + faelligeG.length - wdhV.length - wdhG.length,
-      vorratVokabeln: neueV.length,
-      vorratGrammatik: neueG.length
+    var plan = {
+      wiederholungVokabeln: faelligeV.filter(nochmal).concat(wdhV),
+      wiederholungGrammatik: faelligeG.filter(nochmal).concat(wdhG),
+      neueVokabeln: neueV.slice(0, Math.max(0, (einst.dailyNewVocab | 0) - bilanz.neuV)),
+      neueGrammatik: neueG.slice(0, Math.max(0, (einst.dailyNewGrammar | 0) - bilanz.neuG)),
+      offenWiederholung: frischeV.length + frischeG.length - wdhV.length - wdhG.length,
+      erledigt: bilanz.erledigt
     };
+    plan.offen = plan.wiederholungVokabeln.length + plan.wiederholungGrammatik.length +
+                 plan.neueVokabeln.length + plan.neueGrammatik.length;
+    return plan;
   }
 
   /* ---------- Statistik und Streak ---------- */
@@ -250,6 +290,7 @@
 
   /** Übersicht für den Statistik-Bildschirm. */
   function uebersicht() {
+    streakPruefen();      // die App kann über Mitternacht offen geblieben sein
     var levels = Daten.bisLevel(einst.currentLevel);
     var proLevel = {};
     var proThema = {};

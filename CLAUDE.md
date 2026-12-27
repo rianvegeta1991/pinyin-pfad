@@ -125,10 +125,15 @@ deutsche Satz die **Aufgabe**, die chinesische Fassung die Lösung – dort blei
 leer, sonst stünde die Antwort daneben. `uebungen.js` reicht `de` nur durch, es füllt
 nichts auf.
 
-Dasselbe gilt für **Auswahlfragen, bei denen gerade die Bedeutung geprüft wird**
-(`a2-richtung`, `a2-le-satzende`): Die Optionen bleiben unübersetzt, weil eine Glosse
-die Lösung verraten würde – die Bedeutungen stehen stattdessen im `note`, also in der
-Rückmeldung nach der Antwort.
+Dasselbe gilt für **Auswahlfragen mit chinesischen Sätzen**: Vorher
+bleiben die Optionen unübersetzt, weil eine Glosse die Lösung verraten würde. Die
+Bedeutungen stehen in `optDe` (je Option, gleiche Reihenfolge) und erscheinen **nach
+der Antwort** unter jeder Option.
+
+Glossen immer **ganz** übersetzen, nicht nur den Teil um die Lücke („Daher …“).
+
+Lässt `sentenceOrder` mehrere Reihenfolgen zu (Zeitangabe vor oder nach dem Subjekt),
+gehören die weiteren in `auch`.
 
 In den **Erklärtexten** bekommt jeder chinesische Satz eine Glosse, meist als
 ` – Deutsch` oder `(Deutsch)` dahinter. Zeigt ein Absatz mehrere Varianten desselben
@@ -142,17 +147,27 @@ bis sechs Wörter. Deshalb legt `uebungen.js` **einen Index über alle Sätze de
 (Vokabel-Beispiele + Grammatik-Beispiele + `saetze.js`) und sucht sich zu jeder
 Vokabel den kürzesten passenden heraus.
 
-Das hat die Abdeckung von **9 % auf 52 %** gehoben (A1: 74 %), ohne einen einzigen
-Satz doppelt zu schreiben. **Diese Bauart nicht auflösen.** Wer die Abdeckung
+Das hat die Abdeckung von **9 % auf 47 %** gehoben, ohne einen einzigen Satz doppelt
+zu schreiben. (Bis v1.2 standen hier 52 % – darunter 115 Lücken mit dem falschen Wort,
+weil tonlos gesucht wurde: für `mài` „verkaufen“ kam ein Satz mit `mǎi` „kaufen“.)
+Deshalb muss ein Satz **mit Ton und mit Schriftzeichen** passen (`gleichesWort`, `luecke`).
+Tonlos wird nur die Eingabe des Nutzers verglichen. **Diese Bauart nicht auflösen.** Wer die Abdeckung
 weiter heben will, schreibt neue **dicht gepackte** Sätze in `saetze.js`, statt
 einzelne Beispielsätze an Vokabeln zu hängen.
 
 ## Spaced Repetition
 
 Leitner, sieben Fächer, Abstände `[0, 1, 2, 4, 8, 16, 32]` Tage.
-Richtig → ein Fach vor. Falsch → **zwei** Fächer zurück, nicht auf null.
+Richtig → ein Fach vor, aber **höchstens eines pro Tag** und nur, wenn die Einheit neu
+oder fällig ist – sonst stünde eine Lektion nach ihren sechs Aufgaben auf Fach 6.
+Falsch → **zwei** Fächer zurück, gerechnet vom Stand am Morgen, nicht auf null.
 Fach 0 heißt „heute noch einmal", die Karte bleibt also in derselben Sitzung fällig.
 Als **gefestigt** gilt eine Einheit ab Fach 3 (Abstand vier Tage).
+
+**Die Tageslimits gelten je Tag, nicht je Aufruf.** `tagesplan()` zieht ab, was heute
+schon dran war (`heuteBilanz`); Tagesziel = `erledigt` + `offen`. Bis v1.2 füllte sich das
+Pensum nach jeder Sitzung wieder auf und war nie zu schaffen. Was danebenging, kommt am
+Ende derselben Sitzung wieder (`nochmalEinreihen`, höchstens zweimal).
 
 Tagesplan: erst Fälliges (am längsten Überfälliges zuerst, bei Gleichstand das
 niedrigere Fach), dann Neues bis zum Limit. **Fällige Grammatik hat Vorrang vor
@@ -163,6 +178,18 @@ in UTC um und verschiebt den Tageswechsel je nach Zeitzone um Stunden.
 
 Drei `localStorage`-Schlüssel (`-progress`, `-settings`, `-stats`), damit ein
 Zurücksetzen des Fortschritts die Einstellungen nicht mitnimmt.
+
+## Mehrdeutigkeiten
+
+- `verwechselbar(a, b)`: gleicher Klang (`tā` er/sie) oder gemeinsame Bedeutung. Solche
+  Paare stehen nie zusammen in einer Auswahl oder Zuordnung.
+- Beim Eintippen gilt jedes Wort, das **alle** genannten Bedeutungen abdeckt
+  („Restaurant“ → `fànguǎn` oder `cāntīng`). Die Rückmeldung nennt das gesuchte dazu.
+
+## Farben
+
+Bastian ist rot-grün-schwach. Richtig/falsch trennen sich deshalb über **Helligkeit,
+Zeichen (✓/✗) und Rand** (falsch gestrichelt), nie nur über den Farbton.
 
 ## Entwicklungsumgebung
 

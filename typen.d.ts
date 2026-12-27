@@ -91,6 +91,10 @@ export interface Exercise {
    * Deutschen, `sentenceOrder`) absichtlich – dort wäre sie die Lösung.
    */
   de?: string;
+  /** Bedeutung je Option – wird erst nach der Antwort gezeigt. */
+  optDe?: Record<string, string>;
+  /** Vollständiger Satz in Zeichen; `hanzi` trägt beim Lückentext selbst eine Lücke. */
+  hanziLoesung?: string;
   /** Erläuterung, die nach dem Auflösen erscheint. */
   solutionNote?: string;
   /** Bei matching: die Paare in Reihenfolge der options. */
@@ -113,6 +117,10 @@ export interface GrammarDrill {
    * ist die Übersetzung die Aufgabe.
    */
   de?: string;
+  /** Bei `multipleChoice` mit chinesischen Sätzen: Bedeutung je Option, gleiche Reihenfolge. */
+  optDe?: string[];
+  /** Bei `sentenceOrder`: weitere richtige Reihenfolgen (z. B. Zeitangabe ganz vorn). */
+  auch?: string[][];
 }
 
 export interface UserProgress {
@@ -124,6 +132,13 @@ export interface UserProgress {
   nextReviewDate: string;
   correctStreak: number;
   lastReviewedAt?: string;
+  /** Tag der ersten Begegnung – zählt gegen „neu pro Tag“. */
+  neuAm?: string;
+  /** Tag der letzten Antwort; dazu das Fach, das an diesem Morgen galt. */
+  tag?: string;
+  stufeFrueh?: number;
+  /** War die Einheit an diesem Tag neu oder fällig? Nur dann zählt sie fürs Pensum. */
+  pensum?: boolean;
   /** Zähler über die gesamte Lebensdauer – nur für die Statistik. */
   seen?: number;
   correct?: number;

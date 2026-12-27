@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.2';
+  var APP_VERSION = '1.3';
 
   /* ---------- kleine Helfer ---------- */
 
@@ -36,24 +36,28 @@
     toastTimer = setTimeout(function () { t.classList.remove('an'); }, 2200);
   }
 
+  /** `code` und **fett** in einer Zeile – für Aufgaben, Optionen und Hinweise. */
+  function inline(text) {
+    return esc(text)
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
   /** Sehr einfaches Markdown für die Grammatik-Erklärungen:
    *  Absätze, **fett** und `code`. Mehr braucht es nicht, und mehr soll es
-   *  auch nicht können – der Text wird vorher escaped. */
+   *  auch nicht können – escaped wird in `inline`. */
   function markdown(text) {
-    return esc(text)
+    return text
       .split(/\n\n+/)
       .map(function (absatz) {
-        var h = absatz.replace(/\n/g, '<br>');
-        h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-        h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
-        return '<p>' + h + '</p>';
+        return '<p>' + inline(absatz).replace(/\n/g, '<br>') + '</p>';
       })
       .join('');
   }
 
   /** `_____` in einem Lückentext sichtbar machen, alles andere escapen. */
   function mitLuecke(text) {
-    return esc(text).replace(/_{3,}/g, '<span style="color:var(--gold);letter-spacing:1px">_____</span>');
+    return inline(text).replace(/_{3,}/g, '<span style="color:var(--gold);letter-spacing:1px">_____</span>');
   }
 
   function proz(a, b) { return b ? Math.round(a / b * 100) : 0; }
@@ -108,35 +112,39 @@
     var plan = SRS.tagesplan();
     var wdh = plan.wiederholungVokabeln.length + plan.wiederholungGrammatik.length;
     var neu = plan.neueVokabeln.length + plan.neueGrammatik.length;
-    var ziel = wdh + neu;
-    var fertig = SRS.heuteErledigt();
-    var anteil = ziel ? Math.min(1, fertig / ziel) : (fertig ? 1 : 0);
+    var offen = plan.offen;
+    var fertig = plan.erledigt;          // Einheiten, nicht Karten – passend zum Ziel
+    var ziel = fertig + offen;
+    var anteil = ziel ? fertig / ziel : 0;
 
     $('#ring-bogen').style.strokeDashoffset = String(264 - 264 * anteil);
     $('#ring-prozent').textContent = Math.round(anteil * 100) + '%';
-    $('#ring-unter').textContent = fertig + ' / ' + (ziel || fertig);
+    $('#ring-unter').textContent = fertig + ' / ' + ziel;
 
     var titel = $('#dash-titel'), text = $('#dash-text'), knopf = $('#btn-heute-start');
-    if (ziel === 0) {
+    if (offen === 0) {
       titel.textContent = fertig ? 'Pensum geschafft' : 'Nichts fällig';
       text.textContent = fertig
-        ? 'Heute schon ' + fertig + ' Karten erledigt. Freies Üben geht jederzeit.'
+        ? fertig + ' von ' + ziel + ' heute erledigt. Freies Üben geht jederzeit.'
         : 'Für heute steht nichts an. Du kannst trotzdem frei üben.';
       knopf.textContent = 'Frei üben';
       knopf.onclick = function () { zeige('vokabeln'); };
     } else {
-      titel.textContent = fertig >= ziel ? 'Pensum geschafft' : (ziel - fertig) + ' Einheiten offen';
-      text.textContent = wdh + ' zur Wiederholung, ' + neu + ' neu' +
+      titel.textContent = fertig ? fertig + ' von ' + ziel + ' heute erledigt'
+        : anzahl(offen, 'Einheit offen', 'Einheiten offen');
+      text.textContent = 'Noch ' + wdh + ' zur Wiederholung, ' + neu + ' neu' +
         (plan.offenWiederholung > 0 ? ' · ' + plan.offenWiederholung + ' über der Obergrenze' : '');
       knopf.textContent = fertig > 0 ? 'Weitermachen' : 'Los geht’s';
       knopf.onclick = heuteStarten;
     }
 
     var hinweis = $('#dash-hinweis');
-    if (ziel > 0 && fertig === 0 && d.getHours() >= 18) {
+    if (offen > 0 && d.getHours() >= 18) {
       hinweis.style.display = 'block';
-      hinweis.textContent = 'Der Tag neigt sich – das Pensum steht noch aus. ' +
-        (SRS.uebersicht().streak > 0 ? 'Dein Streak wartet.' : '');
+      hinweis.textContent = fertig
+        ? 'Fast geschafft – heute ' + (offen === 1 ? 'fehlt noch eine Einheit.' : 'fehlen noch ' + offen + ' Einheiten.')
+        : 'Der Tag neigt sich – das Pensum steht noch aus.' +
+          (SRS.uebersicht().streak > 0 ? ' Deine Serie wartet.' : '');
     } else {
       hinweis.style.display = 'none';
     }
@@ -547,7 +555,7 @@
   function uebungZeichnen(karte, ex) {
     var buehne = $('#ses-buehne');
     buehne.appendChild(frageKopf(
-      (FRAGE_TITEL[ex.type] || 'Übung') + (karte.neu ? ' · neu' : '')));
+      (FRAGE_TITEL[ex.type] || 'Übung') + (karte.versuch ? ' · noch einmal' : karte.neu ? ' · neu' : '')));
 
     switch (ex.type) {
       case 'flashcard':                 karteikarte(karte, ex); break;
@@ -605,26 +613,12 @@
   function auswahl(karte, ex) {
     var buehne = $('#ses-buehne');
     var frage = el('div', 'aufgabe');
-    frage.innerHTML = ex.prompt;
+    /* Vokabelfragen bringen eigenes <b> mit, Grammatikfragen sind Klartext. */
+    frage.innerHTML = ex.refType === 'grammar' ? inline(ex.prompt) : ex.prompt;
     buehne.appendChild(frage);
     if (ex.hanzi) buehne.appendChild(el('div', 'hanzi', ex.hanzi));
-
-    var box = el('div', 'wahl');
-    ex.options.forEach(function (opt) {
-      var b = el('button', null, opt);
-      b.onclick = function () {
-        if (ses.beantwortet) return;
-        var e = Uebungen.pruefen(ex, opt);
-        $$('#ses-buehne .wahl button').forEach(function (x) {
-          x.disabled = true;
-          if (x.textContent === ex.correctAnswer) x.classList.add('richtig');
-        });
-        if (!e.richtig) b.classList.add('falsch');
-        antwortVerbuchen(karte, ex, e.richtig ? 'gut' : 'schlecht', e.richtig, e);
-      };
-      box.appendChild(b);
-    });
-    buehne.appendChild(box);
+    uebersetzungZeigen(ex);
+    auswahlKnoepfe(karte, ex);
   }
 
   /* --- Lückentext --- */
@@ -645,19 +639,22 @@
 
   function auswahlKnoepfe(karte, ex) {
     var box = el('div', 'wahl');
-    ex.options.forEach(function (opt) {
-      var b = el('button', null, opt);
+    var knoepfe = ex.options.map(function (opt) {
+      var b = el('button');
+      b.innerHTML = inline(opt);
       b.onclick = function () {
         if (ses.beantwortet) return;
         var e = Uebungen.pruefen(ex, opt);
-        $$('#ses-buehne .wahl button').forEach(function (x) {
+        knoepfe.forEach(function (x, i) {
           x.disabled = true;
-          if (x.textContent === ex.correctAnswer) x.classList.add('richtig');
+          if (ex.options[i] === ex.correctAnswer) x.classList.add('richtig');
+          if (ex.optDe) x.appendChild(el('span', 'opt-de', ex.optDe[ex.options[i]]));
         });
         if (!e.richtig) b.classList.add('falsch');
         antwortVerbuchen(karte, ex, e.richtig ? 'gut' : 'schlecht', e.richtig, e);
       };
       box.appendChild(b);
+      return b;
     });
     $('#ses-buehne').appendChild(box);
   }
@@ -679,7 +676,7 @@
       buehne.appendChild(el('div', 'hinweis-zeile', ansage));
     }
     var frage = el('div', 'aufgabe');
-    frage.innerHTML = esc(ex.prompt);
+    frage.innerHTML = inline(ex.prompt);
     buehne.appendChild(frage);
     if (ex.hanzi) buehne.appendChild(el('div', 'hanzi', ex.hanzi));
     uebersetzungZeigen(ex);
@@ -846,21 +843,28 @@
         slots[i].classList.add(belegung[p.left] === p.right ? 'richtig' : 'falsch');
         if (belegung[p.left] !== p.right) slots[i].textContent = belegung[p.left] + ' → ' + p.right;
       });
-      antwortVerbuchen(karte, ex, e.richtig ? 'gut' : 'schlecht', e.richtig, e);
+      /* Jedes Paar für sich werten – ein Dreher macht die anderen nicht falsch. */
+      var falsch = {};
+      ex.pairs.forEach(function (p, i) { if (belegung[p.left] !== p.right) falsch[ex.refIds[i]] = true; });
+      antwortVerbuchen(karte, ex, e.richtig ? 'gut' : 'schlecht', e.richtig, e, falsch);
     };
     $('#ses-fuss').appendChild(knopf);
   }
 
   /* --- Auswerten und weiter --- */
 
-  function antwortVerbuchen(karte, ex, bewertung, richtig, ergebnis) {
+  function antwortVerbuchen(karte, ex, bewertung, richtig, ergebnis, falscheIds) {
     ses.beantwortet = true;
     ses.erledigt++;
     if (richtig) ses.richtig++; else ses.falsch++;
 
     /* Bei der Zuordnung hängen mehrere Vokabeln an einer Karte. */
     var ids = karte.mehrere || [karte.itemId];
-    ids.forEach(function (id) { SRS.bewerten(id, karte.itemType, bewertung); });
+    ids.forEach(function (id) {
+      var daneben = falscheIds ? !!falscheIds[id] : !richtig;
+      SRS.bewerten(id, karte.itemType, falscheIds ? (daneben ? 'schlecht' : 'gut') : bewertung);
+      if (daneben) nochmalEinreihen(id, karte, ex);
+    });
     SRS.erledigtPlus(1);
 
     rueckmeldung(ex, richtig, ergebnis, bewertung);
@@ -873,6 +877,18 @@
     weiter.focus();
   }
 
+  /** Was danebenging, kommt am Ende der Sitzung wieder – höchstens zweimal, damit
+   *  eine hartnäckige Karte die Sitzung nicht endlos macht. */
+  function nochmalEinreihen(id, karte, ex) {
+    var versuch = (karte.versuch || 0) + 1;
+    if (versuch > 2) return;
+    ses.karten.push({
+      itemId: id, itemType: karte.itemType, neu: false, versuch: versuch,
+      uebung: karte.itemType === 'vocab'
+        ? Uebungen.fuerVokabel(Daten.vokabel(id), SRS.vokabelPool()) : ex
+    });
+  }
+
   function rueckmeldung(ex, richtig, ergebnis, bewertung) {
     var r = $('#ses-rueck');
     var nah = ergebnis && ergebnis.nah;
@@ -882,7 +898,10 @@
       ? (bewertung === 'gut' && ex.type === 'flashcard' ? 'Gemerkt' : 'Richtig')
       : nah ? 'Fast' : (ex.type === 'flashcard' ? 'Kommt wieder' : 'Nicht ganz');
 
-    var html = '<b>' + kopf + '</b>';
+    var html = '<b>' + (richtig ? '✓ ' : nah ? '≈ ' : '✗ ') + kopf + '</b>';
+    if (ergebnis && ergebnis.gesucht) {
+      html += 'Passt auch. Gesucht war: <span class="loesung">' + esc(ergebnis.gesucht) + '</span><br>';
+    }
     if (!richtig && ex.type !== 'flashcard') {
       var loesung = ergebnis ? ergebnis.loesung
         : (Array.isArray(ex.correctAnswer) ? ex.correctAnswer.join(' ') : ex.correctAnswer);
@@ -890,10 +909,11 @@
     }
     /* Die Zeichen als Zugabe – sie sind nirgends Eingabe, aber wer sie eingeblendet
        hat, sieht hier, wie der Satz geschrieben aussieht. */
-    if (ex.hanzi && SRS.einstellungen().showHanzi && ex.type !== 'flashcard') {
-      html += '<span style="color:var(--dim);letter-spacing:1px">' + esc(ex.hanzi) + '</span><br>';
+    var zeichen = ex.hanziLoesung || ex.hanzi;
+    if (zeichen && SRS.einstellungen().showHanzi && ex.type !== 'flashcard') {
+      html += '<span style="color:var(--dim);letter-spacing:1px">' + esc(zeichen) + '</span><br>';
     }
-    if (ex.solutionNote) html += esc(ex.solutionNote);
+    if (ex.solutionNote) html += inline(ex.solutionNote);
     r.innerHTML = html;
   }
 
@@ -912,11 +932,9 @@
       ses.richtig + ' von ' + ses.erledigt + ' richtig · ' + ses.titel));
 
     var u = SRS.uebersicht();
-    var plan = SRS.tagesplan();
-    var offen = plan.wiederholungVokabeln.length + plan.wiederholungGrammatik.length +
-                plan.neueVokabeln.length + plan.neueGrammatik.length;
+    var offen = SRS.tagesplan().offen;
     box.appendChild(el('p', 'mini',
-      'Heute insgesamt ' + u.heute + ' Karten · ' + u.streak + ' Tage in Folge' +
+      'Heute insgesamt ' + anzahl(u.heute, 'Karte', 'Karten') + ' · ' + anzahl(u.streak, 'Tag', 'Tage') + ' in Folge' +
       (offen ? ' · noch ' + offen + ' offen' : ' · Tagespensum erledigt')));
     buehne.appendChild(box);
 
@@ -1067,12 +1085,26 @@
     };
 
     $('#btn-zahnrad').onclick = function () { einstellungenFuellen(); blattAuf('bl-einst'); };
-    $('#btn-ses-ende').onclick = function () {
-      if (ses && ses.erledigt > 0 && ses.idx < ses.karten.length) {
-        if (!confirm('Sitzung abbrechen? Der bisherige Fortschritt ist gespeichert.')) return;
-      }
-      sessionBeenden();
+    function abbrechenOk() {
+      return !(ses && ses.erledigt > 0 && ses.idx < ses.karten.length) ||
+        confirm('Sitzung abbrechen? Der bisherige Fortschritt ist gespeichert.');
+    }
+    $('#btn-ses-ende').onclick = function () { if (abbrechenOk()) sessionBeenden(); };
+    /* In der Übung ist der Kopf ausgeblendet – das Logo steht dort in der Fortschrittszeile. */
+    $('#ses-marke').onclick = function () {
+      if (!abbrechenOk()) return;
+      ses = null;
+      zeige('heute');
     };
+
+    /* Nach einer Nacht im Hintergrund: Datum, Pensum und Serie auffrischen. */
+    var gezeigterTag = SRS.heute();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden || SRS.heute() === gezeigterTag) return;
+      gezeigterTag = SRS.heute();
+      kopfZeichnen();
+      neuZeichnen();
+    });
 
     $('#btn-th-start').onclick = function () {
       var w = themaWorte();
@@ -1092,7 +1124,7 @@
     /* Tastatur: Enter/Leertaste bringt in der Sitzung weiter. */
     document.addEventListener('keydown', function (e) {
       if (aktuelleAnsicht !== 'session' || !ses) return;
-      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      if (e.target && /INPUT|TEXTAREA|BUTTON/.test(e.target.tagName) && e.key !== 'Escape') return;
       if (e.key === 'Enter' || e.key === ' ') {
         var k = $('#ses-fuss .knopf');
         if (k) { e.preventDefault(); k.click(); }

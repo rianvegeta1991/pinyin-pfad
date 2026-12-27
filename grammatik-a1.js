@@ -103,6 +103,7 @@ GrammatikDaten.add([
         'Wǒ hěn gāoxìng.',
         'Wǒ bú shì lǎoshī.'
       ],
+      optDe: ['(falsch gebildet – gemeint: Ich freue mich.)', 'Ich bin Lehrer.', 'Ich freue mich.', 'Ich bin kein Lehrer.'],
       answer: 'Wǒ shì gāoxìng.',
       note: '`gāoxìng` ist ein Adjektiv. Vor Adjektiven steht nie `shì`, sondern `hěn`.' },
     { type: 'errorCorrection',
@@ -174,16 +175,17 @@ GrammatikDaten.add([
       prompt: 'Wie fragt man „Wer ist er?“',
       options: ['Tā shì shéi?', 'Shéi tā shì?', 'Shéi shì tā ma?', 'Tā shéi shì?'],
       answer: 'Tā shì shéi?',
-      note: 'Alle vier wollen „Wer ist er?" sagen – nur der erste tut es richtig. Das Fragewort ' +
+      note: 'Alle vier wollen „Wer ist er?“ sagen – nur der erste tut es richtig. Das Fragewort ' +
             'bleibt an der Stelle der Antwort: Tā shì [lǎoshī / shéi].' },
     { type: 'sentenceOrder',
       prompt: 'Warum isst du nicht?',
       options: ['bù', 'nǐ', 'chī', 'wèishénme'],
       answer: ['nǐ', 'wèishénme', 'bù', 'chī'],
+      auch: [['wèishénme', 'nǐ', 'bù', 'chī']],
       hanzi: '你为什么不吃？' },
     { type: 'typing',
       prompt: 'Was kostet das?',
-      answer: ['Zhè ge duōshao qián?', 'Zhège duōshao qián?', 'Zhè ge duōshao qián'],
+      answer: ['Zhè ge duōshao qián?', 'Zhè duōshao qián?', 'Duōshao qián?', 'Zhège duōshao qián?', 'Zhè ge duōshao qián'],
       note: 'Wörtlich: „dieses – wie viel – Geld“.' }
   ]
 },
@@ -291,6 +293,7 @@ GrammatikDaten.add([
       prompt: 'Wir essen um sieben Uhr im Restaurant.',
       options: ['chīfàn', 'wǒmen', 'zài fànguǎn', 'qī diǎn'],
       answer: ['wǒmen', 'qī diǎn', 'zài fànguǎn', 'chīfàn'],
+      auch: [['qī diǎn', 'wǒmen', 'zài fànguǎn', 'chīfàn']],
       hanzi: '我们七点在饭馆吃饭。' },
     { type: 'multipleChoice',
       prompt: 'In welchem Satz ist `zài` das Hauptverb (ohne weiteres Verb dahinter)?',
@@ -300,6 +303,7 @@ GrammatikDaten.add([
         'Wǒ zài fànguǎn chīfàn.',
         'Wǒ zài xuéxiào gōngzuò.'
       ],
+      optDe: ['Ich bin zu Hause.', 'Ich lerne zu Hause.', 'Ich esse im Restaurant.', 'Ich arbeite an der Schule.'],
       answer: 'Wǒ zài jiā.',
       note: 'Ohne folgendes Verb bedeutet `zài` selbst „sich befinden“.' },
     { type: 'transformation',
@@ -325,21 +329,21 @@ GrammatikDaten.add([
     'Das klingt erst nach einem Mangel, ist aber eine Erleichterung: Es gibt keine ' +
     'unregelmäßigen Verben, keine Konjugationstabellen, keine Partizipien.\n\n' +
     '**Woher weiß man dann, wann etwas passiert?** Aus einem Zeitwort im Satz:\n\n' +
-    '`Wǒ zuótiān qù Běijīng.` – Ich fuhr gestern nach Peking.\n' +
-    '`Wǒ míngtiān qù Běijīng.` – Ich fahre morgen nach Peking.\n\n' +
-    'Dasselbe `qù`, zwei verschiedene Zeiten. Das Zeitwort trägt die Information, das ' +
+    '`Wǒ zuótiān zài jiā gōngzuò.` – Ich habe gestern zu Hause gearbeitet.\n' +
+    '`Wǒ míngtiān zài jiā gōngzuò.` – Ich arbeite morgen zu Hause.\n\n' +
+    'Dasselbe `gōngzuò`, zwei verschiedene Zeiten. Das Zeitwort trägt die Information, das ' +
     'Verb bleibt unangetastet.\n\n' +
     'Steht kein Zeitwort da, gilt der Zusammenhang – oder die Gegenwart als Standard. ' +
-    'Erst wenn man betonen will, dass eine Handlung **abgeschlossen** ist, kommt die ' +
-    'Partikel `le` ins Spiel (Lektion A2). Das ist aber kein Tempus, sondern ein Aspekt: ' +
+    'Geht es um eine einzelne, **abgeschlossene** Handlung („ich bin hingefahren“, „ich ' +
+    'habe gekauft“), kommt die Partikel `le` dazu (Lektion A2). Das ist aber kein Tempus, sondern ein Aspekt: ' +
     'Es geht nicht um „wann“, sondern um „fertig oder nicht“.',
   examples: [
     { pinyin: 'Wǒ měi tiān hē kāfēi.', de: 'Ich trinke jeden Tag Kaffee.', hanzi: '我每天喝咖啡。' },
-    { pinyin: 'Wǒ zuótiān qù Běijīng.', de: 'Ich fuhr gestern nach Peking.', hanzi: '我昨天去北京。' },
-    { pinyin: 'Wǒ míngtiān qù Běijīng.', de: 'Ich fahre morgen nach Peking.', hanzi: '我明天去北京。' },
-    { pinyin: 'Tā xiànzài chīfàn.', de: 'Er isst gerade.', hanzi: '他现在吃饭。' },
+    { pinyin: 'Wǒ zuótiān zài jiā gōngzuò.', de: 'Ich habe gestern zu Hause gearbeitet.', hanzi: '我昨天在家工作。' },
+    { pinyin: 'Wǒ míngtiān zài jiā gōngzuò.', de: 'Ich arbeite morgen zu Hause.', hanzi: '我明天在家工作。' },
+    { pinyin: 'Wǒ xiànzài qù chāoshì.', de: 'Ich gehe jetzt in den Supermarkt.', hanzi: '我现在去超市。' },
     { pinyin: 'Wǒmen xīngqītiān bú shàngkè.', de: 'Sonntags haben wir keinen Unterricht.', hanzi: '我们星期天不上课。' },
-    { pinyin: 'Qùnián wǒ xuéxí Hànyǔ.', de: 'Letztes Jahr lernte ich Chinesisch.', hanzi: '去年我学习汉语。' }
+    { pinyin: 'Qùnián wǒ zài Běijīng xuéxí Hànyǔ.', de: 'Letztes Jahr habe ich in Peking Chinesisch gelernt.', hanzi: '去年我在北京学习汉语。' }
   ],
   drills: [
     { type: 'multipleChoice',
@@ -353,29 +357,30 @@ GrammatikDaten.add([
       answer: 'An einem Zeitwort im Satz – das Verb selbst ändert sich nicht.',
       note: 'Chinesische Verben sind unveränderlich; die Zeit steckt in Wörtern wie `zuótiān` oder `míngtiān`.' },
     { type: 'transformation',
-      prompt: 'Setze in die Vergangenheit (nur das Zeitwort ändern): Wǒ míngtiān qù Běijīng.',
-      de: 'Ich fahre morgen nach Peking.',
-      answer: ['Wǒ zuótiān qù Běijīng.'],
-      note: 'Nur `míngtiān` wird zu `zuótiān` – `qù` bleibt unverändert.' },
+      prompt: 'Setze in die Vergangenheit (nur das Zeitwort ändern): Wǒ míngtiān zài jiā gōngzuò.',
+      de: 'Ich arbeite morgen zu Hause.',
+      answer: ['Wǒ zuótiān zài jiā gōngzuò.', 'Zuótiān wǒ zài jiā gōngzuò.'],
+      note: 'Nur `míngtiān` wird zu `zuótiān` – `gōngzuò` bleibt unverändert.' },
     { type: 'fillBlank',
       prompt: 'Wǒ ___ hē kāfēi. (Ich trinke jeden Tag Kaffee.)',
       options: ['měi tiān', 'zuótiān', 'míngtiān', 'xiànzài'],
       answer: 'měi tiān',
       note: '`měi tiān` heißt „jeden Tag“ und steht vor dem Verb.' },
     { type: 'errorCorrection',
-      prompt: 'Wǒ qù zuótiān Běijīng.',
-      de: 'Ich fuhr gestern nach Peking.',
-      answer: ['Wǒ zuótiān qù Běijīng.'],
+      prompt: 'Wǒ qù míngtiān Běijīng.',
+      de: 'Ich fahre morgen nach Peking.',
+      answer: ['Wǒ míngtiān qù Běijīng.', 'Míngtiān wǒ qù Běijīng.'],
       note: 'Die Zeitangabe steht vor dem Verb.' },
     { type: 'sentenceOrder',
       prompt: 'Sonntags haben wir keinen Unterricht.',
       options: ['shàngkè', 'wǒmen', 'bù', 'xīngqītiān'],
       answer: ['wǒmen', 'xīngqītiān', 'bù', 'shàngkè'],
+      auch: [['xīngqītiān', 'wǒmen', 'bù', 'shàngkè']],
       hanzi: '我们星期天不上课。' },
     { type: 'typing',
-      prompt: 'Er isst gerade.',
-      answer: ['Tā xiànzài chīfàn.', 'Tā xiànzài chī fàn.'],
-      note: '`xiànzài` (jetzt) genügt – das Verb bleibt `chīfàn`.' }
+      prompt: 'Ich gehe jetzt in den Supermarkt.',
+      answer: ['Wǒ xiànzài qù chāoshì.', 'Xiànzài wǒ qù chāoshì.'],
+      note: '`xiànzài` (jetzt) genügt – das Verb bleibt `qù`.' }
   ]
 },
 
@@ -575,7 +580,7 @@ GrammatikDaten.add([
       note: 'Statt `ma` wird das Verb bejaht und verneint wiederholt.' },
     { type: 'typing',
       prompt: 'Wir sind vier in der Familie.',
-      answer: ['Wǒ jiā yǒu sì ge rén.'],
+      answer: ['Wǒ jiā yǒu sì ge rén.', 'Wǒ jiā yǒu sì kǒu rén.'],
       note: 'Wörtlich: „Mein Zuhause hat vier Personen.“' }
   ]
 },
@@ -618,6 +623,7 @@ GrammatikDaten.add([
       note: 'Vor einem Adjektiv steht nie `shì`.' },
     { type: 'multipleChoice',
       prompt: 'Warum steht `hěn` in `Tā hěn gāo`?',
+      de: 'Er ist groß.',
       options: [
         'Als bedeutungsarmer Füller – sonst klänge der Satz nach einem Vergleich.',
         'Weil `hěn` das Verb „sein“ ersetzt.',
@@ -643,7 +649,7 @@ GrammatikDaten.add([
       hanzi: '汉语非常有意思。' },
     { type: 'typing',
       prompt: 'Heute ist es kalt.',
-      answer: ['Jīntiān hěn lěng.'],
+      answer: ['Jīntiān hěn lěng.', 'Jīntiān tiānqì hěn lěng.'],
       note: 'Ohne `shì`, mit `hěn` als Füller.' }
   ]
 }

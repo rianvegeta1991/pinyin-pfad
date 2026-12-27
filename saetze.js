@@ -173,7 +173,7 @@ SatzDaten.add([
   ['Háizi de píngmù shíjiān tài cháng, róngyì chénmí.', 'Die Bildschirmzeit der Kinder ist zu lang, sie verfallen leicht.', '孩子的屏幕时间太长，容易沉迷。'],
 
   /* ---- Gefühle und Charakter ---- */
-  ['Tā xìnggé lèguān, yù dào kùnnan yě bú huì shīwàng.', 'Er ist optimistisch, selbst bei Schwierigkeiten wird er nicht enttäuscht.', '他性格乐观，遇到困难也不会失望。'],
+  ['Tā xìnggé lèguān, yùdào kùnnan yě bú huì shīwàng.', 'Er ist optimistisch, selbst bei Schwierigkeiten wird er nicht enttäuscht.', '他性格乐观，遇到困难也不会失望。'],
   ['Wǒ hěn dānxīn, xīnqíng yìzhí hěn jǐnzhāng.', 'Ich mache mir Sorgen und bin die ganze Zeit angespannt.', '我很担心，心情一直很紧张。'],
   ['Lǎoshī gǔlì wǒmen, tóngxué ānwèi wǒ.', 'Der Lehrer ermutigt uns, die Mitschüler trösten mich.', '老师鼓励我们，同学安慰我。'],
   ['Tā hěn nàixīn yě hěn chéngshí, wǒ fēicháng pèifú.', 'Er ist geduldig und ehrlich, ich bewundere ihn sehr.', '他很耐心也很诚实，我非常佩服。'],
@@ -211,14 +211,14 @@ SatzDaten.add([
   ['Zhè ge lùndiǎn quēshǎo lùnjù, hěn nán shuōfú biérén.', 'Dieser These fehlen Belege, sie überzeugt kaum jemanden.', '这个论点缺少论据，很难说服别人。'],
 
   /* ---- Nachrichten und Wirtschaft ---- */
-  ['Jìzhě cǎifǎng le fāyánrén, bàodào le zhè jiàn shìjiàn.', 'Der Journalist hat den Sprecher interviewt und über den Vorfall berichtet.', '记者采访了发言人，报道了这件事件。'],
+  ['Jìzhě cǎifǎng le fāyánrén, bàodào le zhè yí shìjiàn.', 'Der Journalist hat den Sprecher interviewt und über den Vorfall berichtet.', '记者采访了发言人，报道了这一事件。'],
   ['Diàochá shùjù xiǎnshì, zhè ge qūshì hái zài jìxù.', 'Die Untersuchungsdaten zeigen, dass sich dieser Trend fortsetzt.', '调查数据显示，这个趋势还在继续。'],
   ['Zhèngfǔ cǎiqǔ le cuòshī, xiàoguǒ hái xūyào pínggū.', 'Die Regierung hat Maßnahmen ergriffen, die Wirkung muss noch bewertet werden.', '政府采取了措施，效果还需要评估。'],
   ['Zhè jiàn shì yǐnqǐ le zhēngyì, yúlùn fēnqí hěn dà.', 'Diese Sache hat eine Kontroverse ausgelöst, die Meinungen gehen weit auseinander.', '这件事引起了争议，舆论分歧很大。'],
   ['Qǐyè de chéngběn shàngshēng, lìrùn xiàjiàng le.', 'Die Kosten des Unternehmens sind gestiegen, der Gewinn gesunken.', '企业的成本上升，利润下降了。'],
   ['Shuāngfāng tánpàn le sān tiān, zuìhòu qiānyuē le.', 'Beide Seiten haben drei Tage verhandelt und schließlich unterschrieben.', '双方谈判了三天，最后签约了。'],
   ['Shìchǎng jìngzhēng jīliè, chǎnpǐn bìxū bùduàn chuàngxīn.', 'Der Marktwettbewerb ist hart, Produkte müssen ständig erneuert werden.', '市场竞争激烈，产品必须不断创新。'],
-  ['Gòngyìngliàn chūxiàn wèntí, jìnkǒu hé chūkǒu dōu shòu yǐngxiǎng.', 'In der Lieferkette gibt es Probleme, Import und Export sind betroffen.', '供应链出现问题，进口和出口都受影响。'],
+  ['Gōngyìngliàn chūxiàn wèntí, jìnkǒu hé chūkǒu dōu shòu yǐngxiǎng.', 'In der Lieferkette gibt es Probleme, Import und Export sind betroffen.', '供应链出现问题，进口和出口都受影响。'],
   ['Tóuzī yǒu fēngxiǎn, shōuyì hé bōdòng yào yìqǐ kàn.', 'Investitionen bergen Risiken, Rendite und Schwankung muss man zusammen betrachten.', '投资有风险，收益和波动要一起看。'],
   ['Zhè jiā gōngsī yào shàngshì, zhèngzài róngzī.', 'Diese Firma will an die Börse und beschafft gerade Kapital.', '这家公司要上市，正在融资。']
 

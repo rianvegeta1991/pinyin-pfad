@@ -29,47 +29,65 @@
 
   /* ---------- Hilfen ---------- */
 
+  function bedeutungen(v) { return v.translationDe.split(/,\s*/); }
+
+  /** Dürfen zwei Vokabeln nicht zusammen zur Wahl stehen? Gleicher Klang (tā: er/sie)
+   *  oder gemeinsame Bedeutung (fànguǎn/cāntīng) – dann wären beide Antworten richtig. */
+  function verwechselbar(a, b) {
+    if (a.pinyin === b.pinyin) return true;
+    var bb = bedeutungen(b);
+    return bedeutungen(a).some(function (x) { return bb.indexOf(x) >= 0; });
+  }
+
   /** Ablenker aus dem Pool: andere Vokabeln, bevorzugt aus demselben Thema. */
   function ablenker(ziel, pool, anzahl, feld) {
-    var gleicheThema = [];
+    var gleichesThema = [];
     var rest = [];
     pool.forEach(function (v) {
-      if (v.id === ziel.id) return;
-      if (v[feld] === ziel[feld]) return;      // identischer Text taugt nicht als Ablenker
-      (v.topicId === ziel.topicId ? gleicheThema : rest).push(v);
+      if (v.id === ziel.id || verwechselbar(v, ziel)) return;
+      (v.topicId === ziel.topicId ? gleichesThema : rest).push(v);
     });
-    var quelle = mischen(gleicheThema).concat(mischen(rest));
+    var quelle = mischen(gleichesThema).concat(mischen(rest));
     var out = [];
-    var gesehen = {};
-    gesehen[ziel[feld]] = true;
     for (var i = 0; i < quelle.length && out.length < anzahl; i++) {
-      var w = quelle[i][feld];
-      if (gesehen[w]) continue;
-      gesehen[w] = true;
-      out.push(w);
+      if (out.indexOf(quelle[i][feld]) < 0) out.push(quelle[i][feld]);
     }
     return out;
   }
 
+  /** Vergleich MIT Ton: „mǎi“ und „mài“ sind verschiedene Wörter. Nur 不 und 一
+   *  wechseln ihren Ton je nach Nachbarsilbe, da genügt die tonlose Form. */
+  function gleichesWort(stueck, v) {
+    if (Pinyin.norm(stueck) !== v.pinyinPlain) return false;
+    if (/[不一]/.test(v.hanzi || '')) return true;
+    return mitTon(stueck) === mitTon(v.pinyin);
+  }
+  function mitTon(s) {
+    return s.normalize('NFC').toLowerCase().replace(/[^a-z\u00e0-\u01dc]/g, '');
+  }
+
   /**
-   * Sucht die Vokabel im Beispielsatz und ersetzt sie durch eine Lücke.
-   * Sucht über ein Schiebefenster von einem bis drei Wörtern, weil mehrsilbige
+   * Sucht die Vokabel im Satz und ersetzt sie durch eine Lücke – im Pinyin und in
+   * den Schriftzeichen. Schiebefenster von einem bis drei Wörtern, weil mehrsilbige
    * Wörter im Pinyin mal zusammen und mal getrennt geschrieben werden.
-   * @returns {{luecke:string, loesung:string}|null}
+   * Steht das Zeichen nicht im Satz, ist es ein gleich klingendes anderes Wort.
    */
-  function luecke(satz, plain) {
-    var worte = Pinyin.worte(satz);
+  function luecke(satz, v) {
+    if (v.hanzi && satz.hanzi && satz.hanzi.indexOf(v.hanzi) < 0) return null;
+    var worte = Pinyin.worte(satz.pinyin);
     for (var breite = 1; breite <= 3; breite++) {
       for (var i = 0; i + breite <= worte.length; i++) {
         var stueck = worte.slice(i, i + breite).join(' ');
-        if (Pinyin.norm(stueck) !== plain) continue;
+        if (!gleichesWort(stueck, v)) continue;
         var kopie = worte.slice();
-        /* Satzzeichen am Ende des letzten Wortes stehen lassen – sonst
-           verschwindet der Punkt mit in der Lücke. */
-        var letztes = worte[i + breite - 1];
-        var schwanz = letztes.replace(/[A-Za-zÀ-ſĀ-ǿ]+/g, '');
+        /* Satzzeichen am Ende stehen lassen – sonst verschwände der Punkt mit. */
+        var schwanz = (stueck.match(/[.,!?;:…]+$/) || [''])[0];
         kopie.splice(i, breite, '_____' + schwanz);
-        return { luecke: kopie.join(' '), loesung: stueck.replace(/[^A-Za-zÀ-ſĀ-ǿ\s]/g, '') };
+        return {
+          luecke: kopie.join(' '),
+          loesung: schwanz ? stueck.slice(0, -schwanz.length) : stueck,
+          hanzi: satz.hanzi ? satz.hanzi.replace(v.hanzi, '＿'.repeat(v.hanzi.length)) : undefined
+        };
       }
     }
     return null;
@@ -119,18 +137,21 @@
     return satzIndex;
   }
 
-  /** Ein Satz, der `plain` enthält – der eigene Beispielsatz hat Vorrang. */
-  function satzFuer(v) {
-    if (v.exampleSentencePinyin) {
-      return { pinyin: v.exampleSentencePinyin, de: v.exampleSentenceDe,
-               hanzi: v.exampleSentenceHanzi };
-    }
-    var treffer = indexBauen()[v.pinyinPlain];
-    if (!treffer || !treffer.length) return null;
-    /* Der kürzeste Satz ist als Lücke am klarsten – weniger Ablenkung. */
-    return treffer.reduce(function (a, b) {
-      return b.pinyin.length < a.pinyin.length ? b : a;
+  /** Lücke zur Vokabel – der eigene Beispielsatz hat Vorrang, sonst der kürzeste
+   *  passende aus dem Index (weniger Ablenkung). */
+  function lueckeFuer(v) {
+    var saetze = (indexBauen()[v.pinyinPlain] || []).slice().sort(function (a, b) {
+      return a.pinyin.length - b.pinyin.length;
     });
+    if (v.exampleSentencePinyin) {
+      saetze.unshift({ pinyin: v.exampleSentencePinyin, de: v.exampleSentenceDe,
+                       hanzi: v.exampleSentenceHanzi });
+    }
+    for (var i = 0; i < saetze.length; i++) {
+      var l = luecke(saetze[i], v);
+      if (l) return { satz: saetze[i], l: l };
+    }
+    return null;
   }
 
   /* ---------- Vokabelübungen ---------- */
@@ -185,10 +206,9 @@
   }
 
   function lueckentext(v) {
-    var satz = satzFuer(v);
-    if (!satz) return null;
-    var l = luecke(satz.pinyin, v.pinyinPlain);
-    if (!l) return null;
+    var treffer = lueckeFuer(v);
+    if (!treffer) return null;
+    var satz = treffer.satz, l = treffer.l;
     return {
       id: neueId('ex'),
       type: 'fillBlank',
@@ -197,19 +217,28 @@
       prompt: l.luecke,
       correctAnswer: l.loesung,
       hint: satz.de,
-      hanzi: satz.hanzi,
+      hanzi: l.hanzi,
+      hanziLoesung: satz.hanzi,
       solutionNote: v.pinyin + ' – ' + v.translationDe
     };
   }
 
   function tippen(v) {
+    /* „Restaurant“ kann fànguǎn oder cāntīng sein: jedes Wort, das alle genannten
+       Bedeutungen abdeckt, ist eine richtige Antwort. Das gesuchte steht vorn. */
+    var gefragt = bedeutungen(v);
+    var auch = global.Daten.alle().filter(function (w) {
+      if (w.pinyin === v.pinyin) return false;
+      var b = bedeutungen(w);
+      return gefragt.every(function (x) { return b.indexOf(x) >= 0; });
+    }).map(function (w) { return w.pinyin; });
     return {
       id: neueId('ex'),
       type: 'typing',
       refType: 'vocab',
       refId: v.id,
       prompt: v.translationDe,
-      correctAnswer: v.pinyin,
+      correctAnswer: auch.length ? [v.pinyin].concat(auch) : v.pinyin,
       hint: v.wordType || null,
       hanzi: v.hanzi,
       solutionNote: v.exampleSentencePinyin
@@ -299,8 +328,14 @@
       hanzi: drill.hanzi || null,
       /* Deutsche Bedeutung des chinesischen Satzes in der Aufgabe. Fehlt bei
          Übersetzungsaufgaben absichtlich – dort wäre sie die Lösung. */
-      de: drill.de || null
+      de: drill.de || null,
+      auch: drill.auch || null
     };
+    /* Bedeutung der chinesischen Auswahlsätze: erst nach der Antwort sichtbar. */
+    if (drill.optDe) {
+      ex.optDe = {};
+      drill.options.forEach(function (o, i) { ex.optDe[o] = drill.optDe[i]; });
+    }
     if (drill.type === 'sentenceOrder') {
       ex.options = mischen(drill.options || drill.answer);
     } else if (drill.options) {
@@ -340,15 +375,18 @@
         (ex.pairs || []).forEach(function (p) {
           if (!antwort || antwort[p.left] !== p.right) alle = false;
         });
-        return { richtig: alle, nah: false, loesung: loesung };
+        return { richtig: alle, nah: false, loesung: (ex.pairs || []).map(function (p) {
+          return p.left + ' – ' + p.right;
+        }).join(' · ') };
       }
 
       case 'sentenceOrder': {
         var ist = Array.isArray(antwort) ? antwort.join(' ') : String(antwort || '');
         var soll = Array.isArray(ex.correctAnswer)
           ? ex.correctAnswer.join(' ') : String(ex.correctAnswer);
+        var gueltig = [soll].concat((ex.auch || []).map(function (a) { return a.join(' '); }));
         return {
-          richtig: Pinyin.normSatz(ist) === Pinyin.normSatz(soll),
+          richtig: gueltig.some(function (g) { return Pinyin.normSatz(ist) === Pinyin.normSatz(g); }),
           nah: false,
           loesung: soll
         };
@@ -374,11 +412,14 @@
   function tippPruefung(ex, antwort, alsSatz) {
     var soll = ex.correctAnswer;
     var richtig = alsSatz ? Pinyin.gleichSatz(antwort, soll) : Pinyin.gleich(antwort, soll);
-    var loesung = Array.isArray(soll) ? soll[0] : String(soll);
+    var liste = Array.isArray(soll) ? soll : [String(soll)];
+    var loesung = liste[0];
+    /* Richtig, aber ein anderes Wort als das gesuchte? Dann beides nennen. */
+    var gesucht = richtig && ex.refType === 'vocab' && !Pinyin.gleich(antwort, loesung) ? loesung : null;
     /* „Fast richtig“ ab 80 % Ähnlichkeit – das fängt einen verrutschten
        Buchstaben ab, ohne eine völlig andere Vokabel durchgehen zu lassen. */
     var nah = !richtig && Pinyin.naehe(antwort, soll) >= 0.8;
-    return { richtig: richtig, nah: nah, loesung: loesung };
+    return { richtig: richtig, nah: nah, loesung: loesung, gesucht: gesucht };
   }
 
   /* ---------- Sitzung zusammenstellen ---------- */
@@ -440,10 +481,12 @@
     rest.forEach(function (v) {
       karten.push({ itemId: v.id, itemType: 'vocab', neu: !SRS.gesehen(v.id),
                     uebung: fuerVokabel(v, pool, { formen: formen }) });
-      puffer.push(v);
+      /* Nur eindeutig zuordenbare Wörter in dieselbe Gruppe. */
+      if (!puffer.some(function (w) { return verwechselbar(w, v); })) puffer.push(v);
       seitZuordnung++;
       if (zuordnungAlle && seitZuordnung >= zuordnungAlle && puffer.length >= 4) {
         var gruppe = puffer.slice(-4);
+        puffer = [];
         karten.push({ itemId: gruppe[0].id, itemType: 'vocab', neu: false,
                       mehrere: gruppe.map(function (x) { return x.id; }),
                       uebung: zuordnung(gruppe) });

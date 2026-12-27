@@ -24,6 +24,8 @@
    *  Für Anzeigezwecke (z. B. die Lückentext-Vorlage), nicht für den Vergleich. */
   function ohneTon(text) {
     if (!text) return '';
+    /* Manche Tastaturen liefern Buchstabe und Tonzeichen getrennt. */
+    text = text.normalize('NFC');
     var out = '';
     for (var i = 0; i < text.length; i++) {
       var c = text[i];

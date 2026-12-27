@@ -30,7 +30,7 @@ GrammatikDaten.add([
     { pinyin: 'Tā shuō Hànyǔ shuō de hěn hǎo.', de: 'Er spricht sehr gut Chinesisch.', hanzi: '他说汉语说得很好。' },
     { pinyin: 'Nǐ lái de tài wǎn le.', de: 'Du bist zu spät gekommen.', hanzi: '你来得太晚了。' },
     { pinyin: 'Tā pǎo de bú kuài.', de: 'Er läuft nicht schnell.', hanzi: '他跑得不快。' },
-    { pinyin: 'Nǐ chī de zěnmeyàng?', de: 'Wie hat es dir geschmeckt?', hanzi: '你吃得怎么样？' },
+    { pinyin: 'Nǐ kǎo de zěnmeyàng?', de: 'Wie ist deine Prüfung gelaufen?', hanzi: '你考得怎么样？' },
     { pinyin: 'Duìyuán pèihé de hěn hǎo.', de: 'Die Teamkollegen spielen sehr gut zusammen.', hanzi: '队员配合得很好。' }
   ],
   drills: [
@@ -45,12 +45,14 @@ GrammatikDaten.add([
       note: 'Das Gradkomplement hängt mit `de` (得) am Verb.' },
     { type: 'multipleChoice',
       prompt: 'Wie verneint man `Tā shuō de hěn hǎo`?',
+      de: 'Er spricht sehr gut.',
       options: [
         'Tā shuō de bù hǎo.',
         'Tā bù shuō de hǎo.',
         'Tā méi shuō de hǎo.',
         'Tā shuō bù de hǎo.'
       ],
+      optDe: ['Er spricht nicht gut.', '(falsch gebildet)', '(falsch gebildet)', '(falsch gebildet)'],
       answer: 'Tā shuō de bù hǎo.',
       note: 'Verneint wird das Adjektiv nach `de`, nicht das Verb davor.' },
     { type: 'transformation',
@@ -119,8 +121,9 @@ GrammatikDaten.add([
         'Wǒ kàn jiàn tā le.',
         'Wǒ guān shàng le mén.',
         'Wǒ zuò wán le zuòyè.',
-        'Wǒ fàng le shū zài zhuōzi shàng.'
+        'Wǒ dǎkāi le chuānghu.'
       ],
+      optDe: ['Ich habe ihn gesehen.', 'Ich habe die Tür zugemacht.', 'Ich habe die Hausaufgaben fertig gemacht.', 'Ich habe das Fenster geöffnet.'],
       answer: 'Wǒ kàn jiàn tā le.',
       note: '`kàn jiàn` verändert nichts am Objekt – Wahrnehmungsverben vertragen kein `bǎ`.' },
     { type: 'transformation',
@@ -269,6 +272,7 @@ GrammatikDaten.add([
       prompt: 'Diesen Film habe ich zweimal ganz gesehen.',
       options: ['liǎng biàn', 'zhè bù diànyǐng', 'kàn le', 'wǒ'],
       answer: ['zhè bù diànyǐng', 'wǒ', 'kàn le', 'liǎng biàn'],
+      auch: [['wǒ', 'kàn le', 'liǎng biàn', 'zhè bù diànyǐng'], ['wǒ', 'zhè bù diànyǐng', 'kàn le', 'liǎng biàn']],
       hanzi: '这部电影我看了两遍。' },
     { type: 'typing',
       prompt: 'Ich war dreimal in Peking.',
@@ -288,35 +292,35 @@ GrammatikDaten.add([
     '`Zhè ge cài yòu piányi yòu hǎochī.` – Dieses Gericht ist billig und lecker.\n' +
     'Beide Teile müssen dieselbe Wortart haben, meist Adjektive, und dieselbe Richtung: ' +
     'entweder beide positiv oder beide negativ. `yòu piányi yòu guì` wäre unsinnig.\n\n' +
-    '**`yībiān … yībiān …` – zwei Handlungen gleichzeitig**\n' +
-    '`Tā yībiān chīfàn yībiān kàn diànshì.` – Er isst und sieht dabei fern.\n' +
+    '**`yìbiān … yìbiān …` – zwei Handlungen gleichzeitig**\n' +
+    '`Tā yìbiān chīfàn yìbiān kàn diànshì.` – Er isst und sieht dabei fern.\n' +
     'Hier stehen Verben, und die Handlungen laufen wirklich parallel. Umgangssprachlich ' +
     'oft verkürzt zu `biān … biān …`.\n\n' +
     '**Verwandte Paare:**\n\n' +
     '`yě … yě …` – auch … auch (neutraler als `yòu … yòu …`)\n' +
-    '`bù dàn … érqiě …` – nicht nur … sondern auch (Steigerung, B2)\n' +
-    '`yīmiàn … yīmiàn …` – schriftsprachliche Variante von `yībiān`\n\n' +
+    '`bú dàn … érqiě …` – nicht nur … sondern auch (Steigerung, B2)\n' +
+    '`yímiàn … yímiàn …` – schriftsprachliche Variante von `yìbiān`\n\n' +
     '**Der Test:** Beschreibe ich, **wie etwas ist** → `yòu … yòu …`. Beschreibe ich, ' +
-    '**was jemand tut** → `yībiān … yībiān …`.',
+    '**was jemand tut** → `yìbiān … yìbiān …`.',
   examples: [
     { pinyin: 'Zhè ge cài yòu piányi yòu hǎochī.', de: 'Dieses Gericht ist billig und lecker.', hanzi: '这个菜又便宜又好吃。' },
     { pinyin: 'Tā yòu cōngming yòu nǔlì.', de: 'Sie ist klug und fleißig.', hanzi: '她又聪明又努力。' },
-    { pinyin: 'Tā yībiān chīfàn yībiān kàn diànshì.', de: 'Er isst und sieht dabei fern.', hanzi: '他一边吃饭一边看电视。' },
-    { pinyin: 'Wǒ yībiān gōngzuò yībiān xuéxí.', de: 'Ich arbeite und studiere nebenher.', hanzi: '我一边工作一边学习。' },
+    { pinyin: 'Tā yìbiān chīfàn yìbiān kàn diànshì.', de: 'Er isst und sieht dabei fern.', hanzi: '他一边吃饭一边看电视。' },
+    { pinyin: 'Wǒ yìbiān gōngzuò yìbiān xuéxí.', de: 'Ich arbeite und studiere nebenher.', hanzi: '我一边工作一边学习。' },
     { pinyin: 'Zhè tiáo lù yòu zhǎi yòu jǐ.', de: 'Diese Straße ist eng und überfüllt.', hanzi: '这条路又窄又挤。' },
-    { pinyin: 'Háizi yībiān kū yībiān pǎo.', de: 'Das Kind weint und läuft dabei.', hanzi: '孩子一边哭一边跑。' }
+    { pinyin: 'Háizi yìbiān kū yìbiān pǎo.', de: 'Das Kind weint und läuft dabei.', hanzi: '孩子一边哭一边跑。' }
   ],
   drills: [
     { type: 'fillBlank',
-      prompt: 'Zhè ge cài ___ piányi ___ hǎochī. (billig und lecker)',
-      options: ['yòu … yòu', 'yībiān … yībiān', 'yě … yě', 'bù dàn … érqiě'],
+      prompt: 'Zhè ge cài ___ piányi ___ hǎochī. (Dieses Gericht ist billig und lecker.)',
+      options: ['yòu … yòu', 'yìbiān … yìbiān', 'yě … yě', 'bú dàn … érqiě'],
       answer: 'yòu … yòu',
       note: 'Zwei Eigenschaften nebeneinander: `yòu … yòu …`.' },
     { type: 'fillBlank',
-      prompt: 'Tā ___ chīfàn ___ kàn diànshì. (isst und sieht dabei fern)',
-      options: ['yībiān … yībiān', 'yòu … yòu', 'yīnwèi … suǒyǐ', 'suīrán … dànshì'],
-      answer: 'yībiān … yībiān',
-      note: 'Zwei gleichzeitige Handlungen: `yībiān … yībiān …`.' },
+      prompt: 'Tā ___ chīfàn ___ kàn diànshì. (Er isst und sieht dabei fern.)',
+      options: ['yìbiān … yìbiān', 'yòu … yòu', 'yīnwèi … suǒyǐ', 'suīrán … dànshì'],
+      answer: 'yìbiān … yìbiān',
+      note: 'Zwei gleichzeitige Handlungen: `yìbiān … yìbiān …`.' },
     { type: 'multipleChoice',
       prompt: 'Warum ist `Zhè ge cài yòu piányi yòu guì` unsinnig?',
       options: [
@@ -326,16 +330,17 @@ GrammatikDaten.add([
         'Weil bei Essen nur `hǎochī` möglich ist.'
       ],
       answer: 'Beide Teile müssen in dieselbe Richtung weisen – billig und teuer widersprechen sich.',
-      note: '`yòu … yòu …` reiht gleichgerichtete Eigenschaften auf.' },
+      note: 'Der Satz hieße „Dieses Gericht ist billig und teuer“. `yòu … yòu …` reiht gleichgerichtete Eigenschaften auf.' },
     { type: 'errorCorrection',
       prompt: 'Tā yòu chīfàn yòu kàn diànshì.',
       de: 'Er isst und sieht dabei fern.',
-      answer: ['Tā yībiān chīfàn yībiān kàn diànshì.'],
-      note: 'Bei parallelen Handlungen steht `yībiān … yībiān …`, nicht `yòu … yòu …`.' },
+      answer: ['Tā yìbiān chīfàn yìbiān kàn diànshì.'],
+      note: 'Bei parallelen Handlungen steht `yìbiān … yìbiān …`, nicht `yòu … yòu …`.' },
     { type: 'sentenceOrder',
       prompt: 'Ich arbeite und studiere nebenher.',
-      options: ['yībiān xuéxí', 'wǒ', 'yībiān gōngzuò'],
-      answer: ['wǒ', 'yībiān gōngzuò', 'yībiān xuéxí'],
+      options: ['yìbiān xuéxí', 'wǒ', 'yìbiān gōngzuò'],
+      answer: ['wǒ', 'yìbiān gōngzuò', 'yìbiān xuéxí'],
+      auch: [['wǒ', 'yìbiān xuéxí', 'yìbiān gōngzuò']],
       hanzi: '我一边工作一边学习。' },
     { type: 'typing',
       prompt: 'Sie ist klug und fleißig.',
@@ -462,7 +467,7 @@ GrammatikDaten.add([
         'Es gibt keinen Unterschied.'
       ],
       answer: '`jiù` wertet als früh („schon um sechs“), `cái` als spät („erst um sechs“).',
-      note: 'Beide stehen vor dem Verb, tragen aber gegensätzliche Wertungen.' },
+      note: '„Er kam schon um sechs“ gegen „Er kam erst um sechs“ – beide stehen vor dem Verb, werten aber gegensätzlich.' },
     { type: 'transformation',
       prompt: 'Lasse `rúguǒ` weg: Rúguǒ míngtiān xià yǔ, wǒ jiù bú qù le.',
       de: 'Wenn es morgen regnet, gehe ich nicht.',
@@ -534,7 +539,7 @@ GrammatikDaten.add([
       answer: ['Zhè shì wǒ zuótiān mǎi de shū.'],
       note: 'Die Beschreibung gehört vor `de`, das Substantiv dahinter.' },
     { type: 'fillBlank',
-      prompt: 'Nà ge chuān hóng yīfu ___ rén shì shéi? (Wer ist die Person in Rot?)',
+      prompt: 'Nà ge chuān hóng yīfu ___ rén shì shéi? (Wer ist die Person, die rote Kleidung trägt?)',
       answer: ['de'],
       note: '`de` verbindet die Beschreibung mit dem Substantiv.' },
     { type: 'transformation',

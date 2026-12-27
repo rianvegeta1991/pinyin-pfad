@@ -1,7 +1,7 @@
 /* Pinyin-Trainer – Service Worker (Offline-Cache)
  * Bei Dateiänderungen die Versionsnummer hochzählen, sonst holt die installierte
  * PWA die alten Dateien aus dem Cache. */
-const CACHE = 'pinyin-pfad-v3';
+const CACHE = 'pinyin-pfad-v4';
 const ASSETS = [
   './',
   './index.html',

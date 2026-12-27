@@ -60,8 +60,8 @@ Regelverständnis · freie Übersetzung
 ## Wie gelernt wird
 
 **Spaced Repetition nach Leitner**, sieben Fächer mit den Abständen
-0 · 1 · 2 · 4 · 8 · 16 · 32 Tage. Eine richtige Antwort schiebt ein Fach vor, eine
-falsche zwei zurück – wer eine Vokabel fünfmal sicher hatte und einmal patzt, fängt
+0 · 1 · 2 · 4 · 8 · 16 · 32 Tage. Eine richtige Antwort schiebt ein Fach vor
+(höchstens eines pro Tag), eine falsche zwei zurück – wer eine Vokabel fünfmal sicher hatte und einmal patzt, fängt
 nicht wieder bei null an.
 
 Daraus baut die App jeden Tag eine Sitzung: **zuerst das Fällige** (am längsten

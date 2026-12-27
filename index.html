@@ -19,7 +19,7 @@
    ============================================================ */
 :root{
   --bg:#12141c; --bg2:#171a24; --karte:#1d2130; --karte2:#232838;
-  --linie:#2d3346; --text:#eceff5; --dim:#98a1b8; --dimmer:#6b7490;
+  --linie:#2d3346; --text:#eceff5; --dim:#98a1b8; --dimmer:#8791ad;
   --rot:#e0533f; --rot-hell:#f07a67; --gold:#e5b451; --gruen:#45b083;
   --falsch:#e05252; --blau:#5b8def;
   --r:14px; --r-s:9px;
@@ -188,8 +188,8 @@ p{margin:0 0 10px}
 .punkt{width:9px;height:9px;border-radius:50%;background:var(--linie);flex:none}
 .punkt.offen{background:var(--dimmer)}
 .punkt.laeuft{background:var(--gold)}
-.punkt.fertig{background:var(--gruen)}
-.punkt.faellig{background:var(--rot)}
+.punkt.fertig{background:#7fe0b6}
+.punkt.faellig{background:none;border:2.5px solid var(--rot-hell)}
 
 /* ---------- Lektion ---------- */
 #lek-text{font-size:15.5px;line-height:1.65}
@@ -214,12 +214,15 @@ code{
 #btn-ses-ende{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--dim);flex:none}
 #btn-ses-ende:hover{background:var(--karte)}
 #btn-ses-ende svg{width:18px;height:18px}
+#ses-marke{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+#ses-marke:hover{background:var(--karte)}
+#ses-marke svg{width:22px;height:22px}
 
 .frage{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.7px;font-weight:650;margin-bottom:10px}
 .aufgabe{font-size:21px;line-height:1.45;margin-bottom:6px}
 .aufgabe.gross{font-size:30px;font-weight:650;letter-spacing:-.3px}
 .hanzi{font-size:22px;color:var(--dim);margin-bottom:6px;letter-spacing:2px}
-body.ohne-hanzi .hanzi{display:none}
+body.ohne-hanzi .hanzi,body.ohne-hanzi .hz{display:none}
 .hinweis-zeile{font-size:14px;color:var(--dimmer);margin-bottom:14px}
 /* Deutsche Bedeutung des chinesischen Satzes in der Aufgabe – deutlicher als ein
    Hinweis, aber ruhiger als die Aufgabe selbst. */
@@ -236,8 +239,13 @@ body.ohne-hanzi .hanzi{display:none}
 }
 .wahl button:active{transform:scale(.99)}
 .wahl button:hover:not(:disabled){border-color:#48506e}
-.wahl button.richtig{background:#17352a;border-color:var(--gruen);color:#a6e6c8}
-.wahl button.falsch{background:#37201f;border-color:var(--falsch);color:#f0b4b4}
+/* Richtig/falsch nie nur über Grün/Rot: richtig ist hell mit Haken, falsch dunkel
+   mit Kreuz und gestricheltem Rand – so geht es auch ohne Farbsehen. */
+.wahl button.richtig,.zuord-rechts.richtig{background:#2c7a5b;border-color:#7fe0b6;color:#fff}
+.wahl button.falsch,.zuord-rechts.falsch{background:#2b1717;border:1px dashed var(--falsch);color:#f0b4b4}
+.wahl button.richtig::before,.zuord-rechts.richtig::before{content:"✓ ";font-weight:700}
+.wahl button.falsch::before,.zuord-rechts.falsch::before{content:"✗ ";font-weight:700}
+.opt-de{display:block;font-size:13px;opacity:.85;margin-top:3px}
 .wahl button:disabled{cursor:default;opacity:.75}
 .wahl button.richtig:disabled,.wahl button.falsch:disabled{opacity:1}
 
@@ -247,7 +255,7 @@ body.ohne-hanzi .hanzi{display:none}
 }
 .eingabe:focus{border-color:var(--rot)}
 .eingabe.richtig{border-color:var(--gruen)}
-.eingabe.falsch{border-color:var(--falsch)}
+.eingabe.falsch{border:1px dashed var(--falsch)}
 
 /* Bausteine für die Satzumstellung */
 .bau-ziel{
@@ -276,8 +284,6 @@ body.ohne-hanzi .hanzi{display:none}
   border:1px solid var(--linie);font-size:14.5px;text-align:left;color:var(--dim)
 }
 .zuord-rechts.belegt{color:var(--text)}
-.zuord-rechts.richtig{border-color:var(--gruen);background:#17352a;color:#a6e6c8}
-.zuord-rechts.falsch{border-color:var(--falsch);background:#37201f;color:#f0b4b4}
 .zuord-vorrat{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 /* Karteikarte */
@@ -294,8 +300,8 @@ body.ohne-hanzi .hanzi{display:none}
 /* Rückmeldung */
 #ses-rueck{margin-top:18px;border-radius:var(--r-s);padding:13px 15px;font-size:14.5px;display:none;line-height:1.55}
 #ses-rueck.an{display:block;animation:auf .2s ease}
-#ses-rueck.gut{background:#17352a;border:1px solid #2d6b52;color:#bfe8d4}
-#ses-rueck.schlecht{background:#37201f;border:1px solid #6b3330;color:#f0c4c4}
+#ses-rueck.gut{background:#24604a;border:1px solid #7fe0b6;color:#e9fff5}
+#ses-rueck.schlecht{background:#2b1717;border:1px dashed var(--falsch);color:#f0c4c4}
 #ses-rueck.nah{background:#332c17;border:1px solid #6b5b2a;color:#ecd9a8}
 #ses-rueck b{display:block;margin-bottom:3px}
 #ses-rueck .loesung{color:var(--gold);font-weight:650}
@@ -541,6 +547,14 @@ select.wahlfeld{
         </button>
         <div class="balken"><i id="ses-balken" style="width:0%"></i></div>
         <span class="mini" id="ses-zaehler" style="min-width:46px;text-align:right"></span>
+        <button id="ses-marke" aria-label="Zum Startbildschirm" title="Zum Startbildschirm">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 38 L18 30 L28 32 L40 18" fill="none" stroke="#e5b451" stroke-width="4"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="18" r="4.5" fill="#e0533f"/>
+          <path d="M14 12 q8 4 16 0" fill="none" stroke="#e0533f" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        </button>
       </div>
       <div id="ses-buehne"></div>
       <div id="ses-rueck"></div>

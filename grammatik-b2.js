@@ -49,9 +49,9 @@ GrammatikDaten.add([
         'Es gibt keinen Unterschied.'
       ],
       answer: '`bù néng` meint Erlaubnis oder Gelegenheit, `qù bu liǎo` die tatsächliche Machbarkeit.',
-      note: 'Das Modalverb spricht von äußeren Umständen, das Komplement von der Durchführbarkeit.' },
+      note: '„Ich darf/kann nicht hin“ gegen „Ich schaffe es nicht hin“: Das Modalverb spricht von äußeren Umständen, das Komplement von der Durchführbarkeit.' },
     { type: 'fillBlank',
-      prompt: 'Zhè běn shū tài hòu le, wǒ kàn ___ wán. (ich schaffe es nicht)',
+      prompt: 'Zhè běn shū tài hòu le, wǒ kàn ___ wán. (Dieses Buch ist zu dick, ich schaffe es nicht zu Ende.)',
       options: ['bù', 'de', 'méi', 'bié'],
       answer: 'bù',
       note: '`kàn bù wán` – das Ergebnis ist nicht erreichbar.' },
@@ -64,6 +64,7 @@ GrammatikDaten.add([
       prompt: 'Dieses Haus kann ich mir nicht leisten.',
       options: ['mǎi bu qǐ', 'zhè ge fángzi', 'wǒ'],
       answer: ['zhè ge fángzi', 'wǒ', 'mǎi bu qǐ'],
+      auch: [['wǒ', 'mǎi bu qǐ', 'zhè ge fángzi']],
       hanzi: '这个房子我买不起。' },
     { type: 'typing',
       prompt: 'Ich kann meinen Schlüssel nicht finden.',
@@ -148,39 +149,39 @@ GrammatikDaten.add([
   level: 'B2',
   relatedTopicIds: ['meinung', 'wirtschaft'],
   explanation:
-    '`bù dàn … érqiě …` steigert: Der zweite Teil geht über den ersten hinaus.\n\n' +
-    '`Tā bù dàn huì Hànyǔ, érqiě huì Rìyǔ.` – Er kann nicht nur Chinesisch, sondern auch ' +
+    '`bú dàn … érqiě …` steigert: Der zweite Teil geht über den ersten hinaus.\n\n' +
+    '`Tā bú dàn huì Hànyǔ, érqiě huì Rìyǔ.` – Er kann nicht nur Chinesisch, sondern auch ' +
     'Japanisch.\n\n' +
     '**Die Regel zur Wortstellung, die oft falsch gemacht wird:**\n\n' +
-    '- **Gleiches Subjekt** in beiden Teilen → `bù dàn` steht **hinter** dem Subjekt:\n' +
-    '  `Tā bù dàn cōngming, érqiě hěn nǔlì.` (Er ist nicht nur klug, sondern auch fleißig.)\n' +
-    '- **Verschiedene Subjekte** → `bù dàn` steht **vor** dem ersten Subjekt:\n' +
-    '  `Bù dàn tā qù le, érqiě tā de jiārén yě qù le.` (Nicht nur er ging hin, auch seine Familie.)\n\n' +
+    '- **Gleiches Subjekt** in beiden Teilen → `bú dàn` steht **hinter** dem Subjekt:\n' +
+    '  `Tā bú dàn cōngming, érqiě hěn nǔlì.` (Er ist nicht nur klug, sondern auch fleißig.)\n' +
+    '- **Verschiedene Subjekte** → `bú dàn` steht **vor** dem ersten Subjekt:\n' +
+    '  `Bú dàn tā qù le, érqiě tā de jiārén yě qù le.` (Nicht nur er ging hin, auch seine Familie.)\n\n' +
     'Im zweiten Fall steht im Folgeteil zusätzlich `yě` oder `dōu`.\n\n' +
     '**Varianten:**\n' +
     '`bù jǐn … érqiě …` – schriftsprachlicher\n' +
     '`… , hái …` – knapper: `Tā huì Hànyǔ, hái huì Rìyǔ.` (Er kann Chinesisch und außerdem Japanisch.)\n' +
-    '`bù dàn bù … fǎn’ér …` – nicht nur nicht …, sondern im Gegenteil …\n' +
-    '  `Tā bù dàn bù shēngqì, fǎn’ér xiào le.` – Er wurde nicht einmal böse, sondern lachte.\n\n' +
-    '**Abgrenzung zu `yòu … yòu …`:** Dieses reiht gleichrangig auf, `bù dàn … érqiě …` ' +
+    '`bú dàn bù … fǎn’ér …` – nicht nur nicht …, sondern im Gegenteil …\n' +
+    '  `Tā bú dàn bù shēngqì, fǎn’ér xiào le.` – Er wurde nicht einmal böse, sondern lachte.\n\n' +
+    '**Abgrenzung zu `yòu … yòu …`:** Dieses reiht gleichrangig auf, `bú dàn … érqiě …` ' +
     'steigert. `yòu piányi yòu hǎochī` – beides gleich wichtig. ' +
-    '`bù dàn piányi, érqiě hǎochī` – und obendrein schmeckt es auch noch.',
+    '`bú dàn piányi, érqiě hǎochī` – und obendrein schmeckt es auch noch.',
   examples: [
-    { pinyin: 'Tā bù dàn huì Hànyǔ, érqiě huì Rìyǔ.', de: 'Er kann nicht nur Chinesisch, sondern auch Japanisch.', hanzi: '他不但会汉语，而且会日语。' },
-    { pinyin: 'Zhè ge fāng\'àn bù dàn shěng qián, érqiě shěng shíjiān.', de: 'Dieses Konzept spart nicht nur Geld, sondern auch Zeit.', hanzi: '这个方案不但省钱，而且省时间。' },
-    { pinyin: 'Bù dàn tā qù le, érqiě tā de jiārén yě qù le.', de: 'Nicht nur er ging hin, auch seine Familie.', hanzi: '不但他去了，而且他的家人也去了。' },
-    { pinyin: 'Tā bù dàn bù shēngqì, fǎn\'ér xiào le.', de: 'Er wurde nicht einmal böse, sondern lachte.', hanzi: '他不但不生气，反而笑了。' },
+    { pinyin: 'Tā bú dàn huì Hànyǔ, érqiě huì Rìyǔ.', de: 'Er kann nicht nur Chinesisch, sondern auch Japanisch.', hanzi: '他不但会汉语，而且会日语。' },
+    { pinyin: 'Zhè ge fāng\'àn bú dàn shěng qián, érqiě shěng shíjiān.', de: 'Dieses Konzept spart nicht nur Geld, sondern auch Zeit.', hanzi: '这个方案不但省钱，而且省时间。' },
+    { pinyin: 'Bú dàn tā qù le, érqiě tā de jiārén yě qù le.', de: 'Nicht nur er ging hin, auch seine Familie.', hanzi: '不但他去了，而且他的家人也去了。' },
+    { pinyin: 'Tā bú dàn bù shēngqì, fǎn\'ér xiào le.', de: 'Er wurde nicht einmal böse, sondern lachte.', hanzi: '他不但不生气，反而笑了。' },
     { pinyin: 'Zhè zhǒng chǎnpǐn bù jǐn zhìliàng hǎo, érqiě jiàgé hélǐ.', de: 'Dieses Produkt hat nicht nur gute Qualität, sondern auch einen fairen Preis.', hanzi: '这种产品不仅质量好，而且价格合理。' },
     { pinyin: 'Tā huì Hànyǔ, hái huì Rìyǔ.', de: 'Er kann Chinesisch und außerdem Japanisch.', hanzi: '他会汉语，还会日语。' }
   ],
   drills: [
     { type: 'fillBlank',
-      prompt: 'Tā bù dàn huì Hànyǔ, ___ huì Rìyǔ. (Er kann nicht nur Chinesisch, sondern auch Japanisch.)',
+      prompt: 'Tā bú dàn huì Hànyǔ, ___ huì Rìyǔ. (Er kann nicht nur Chinesisch, sondern auch Japanisch.)',
       options: ['érqiě', 'dànshì', 'suǒyǐ', 'kěshì'],
       answer: 'érqiě',
-      note: '`bù dàn` gehört mit `érqiě` zusammen.' },
+      note: '`bú dàn` gehört mit `érqiě` zusammen.' },
     { type: 'multipleChoice',
-      prompt: 'Wo steht `bù dàn`, wenn beide Satzteile verschiedene Subjekte haben?',
+      prompt: 'Wo steht `bú dàn`, wenn beide Satzteile verschiedene Subjekte haben?',
       options: [
         'Vor dem ersten Subjekt.',
         'Hinter dem ersten Subjekt.',
@@ -188,27 +189,27 @@ GrammatikDaten.add([
         'Direkt vor `érqiě`.'
       ],
       answer: 'Vor dem ersten Subjekt.',
-      note: 'Gleiches Subjekt → `bù dàn` dahinter; verschiedene Subjekte → davor.' },
+      note: 'Gleiches Subjekt → `bú dàn` dahinter; verschiedene Subjekte → davor.' },
     { type: 'errorCorrection',
-      prompt: 'Tā bù dàn qù le, érqiě tā de jiārén yě qù le.',
+      prompt: 'Tā bú dàn qù le, érqiě tā de jiārén yě qù le.',
       de: 'Nicht nur er ging hin, auch seine Familie.',
-      answer: ['Bù dàn tā qù le, érqiě tā de jiārén yě qù le.'],
-      note: 'Bei verschiedenen Subjekten rückt `bù dàn` vor das erste Subjekt.' },
+      answer: ['Bú dàn tā qù le, érqiě tā de jiārén yě qù le.'],
+      note: 'Bei verschiedenen Subjekten rückt `bú dàn` vor das erste Subjekt.' },
     { type: 'transformation',
-      prompt: 'Verbinde mit `bù dàn … érqiě …`: Zhè ge fāng\'àn shěng qián. Zhè ge fāng\'àn shěng shíjiān.',
+      prompt: 'Verbinde mit `bú dàn … érqiě …`: Zhè ge fāng\'àn shěng qián. Zhè ge fāng\'àn shěng shíjiān.',
       de: 'Dieses Konzept spart Geld. Dieses Konzept spart Zeit.',
-      answer: ['Zhè ge fāng\'àn bù dàn shěng qián, érqiě shěng shíjiān.'],
-      note: 'Gleiches Subjekt – `bù dàn` steht dahinter, im zweiten Teil entfällt die Wiederholung.' },
+      answer: ['Zhè ge fāng\'àn bú dàn shěng qián, érqiě shěng shíjiān.'],
+      note: 'Gleiches Subjekt – `bú dàn` steht dahinter, im zweiten Teil entfällt die Wiederholung.' },
     { type: 'sentenceOrder',
       prompt: 'Er wurde nicht einmal böse, sondern lachte.',
-      options: ['xiào le', 'tā bù dàn', 'fǎn\'ér', 'bù shēngqì'],
-      answer: ['tā bù dàn', 'bù shēngqì', 'fǎn\'ér', 'xiào le'],
+      options: ['xiào le', 'tā bú dàn', 'fǎn\'ér', 'bù shēngqì'],
+      answer: ['tā bú dàn', 'bù shēngqì', 'fǎn\'ér', 'xiào le'],
       hanzi: '他不但不生气，反而笑了。' },
     { type: 'typing',
       prompt: 'Dieses Produkt hat nicht nur gute Qualität, sondern auch einen fairen Preis.',
       answer: ['Zhè zhǒng chǎnpǐn bù jǐn zhìliàng hǎo, érqiě jiàgé hélǐ.',
-               'Zhè zhǒng chǎnpǐn bù dàn zhìliàng hǎo, érqiě jiàgé hélǐ.'],
-      note: '`bù jǐn` und `bù dàn` sind gleichwertig, `bù jǐn` klingt schriftsprachlicher.' }
+               'Zhè zhǒng chǎnpǐn bú dàn zhìliàng hǎo, érqiě jiàgé hélǐ.'],
+      note: '`bù jǐn` und `bú dàn` sind gleichwertig, `bù jǐn` klingt schriftsprachlicher.' }
   ]
 },
 
@@ -266,7 +267,7 @@ GrammatikDaten.add([
       answer: ['Jǐnguǎn hěn lèi, wǒ háishi yào qù.', 'Suīrán hěn lèi, dànshì wǒ yào qù.'],
       note: 'Nach `wúlùn` muss ein Fragewort oder eine Alternative folgen, keine einfache Aussage.' },
     { type: 'fillBlank',
-      prompt: '___ fāshēng shénme, wǒ dōu zhīchí nǐ. (Ganz gleich was passiert …)',
+      prompt: '___ fāshēng shénme, wǒ dōu zhīchí nǐ. (Ganz gleich was passiert, ich stehe zu dir.)',
       options: ['Wúlùn', 'Jǐnguǎn', 'Yīnwèi', 'Rúguǒ'],
       answer: 'Wúlùn',
       note: '`wúlùn` steht mit einem Fragewort im ersten Teil und `dōu`/`yě` im zweiten.' },
@@ -409,6 +410,7 @@ GrammatikDaten.add([
         'Qián jiào xiǎotōu tōuzǒu le.',
         'Shū gěi tā ná zǒu le.'
       ],
+      optDe: ['Der Lehrer lässt uns viel üben.', 'Ich wurde von ihm kritisiert.', 'Das Geld wurde vom Dieb gestohlen.', 'Das Buch wurde von ihm mitgenommen.'],
       answer: 'Lǎoshī ràng wǒmen duō liànxí.',
       note: 'Folgt ein zweites Verb als Auftrag, ist es Veranlassung; endet der Satz mit einer Ergänzung, Passiv.' },
     { type: 'transformation',
@@ -465,12 +467,12 @@ GrammatikDaten.add([
   ],
   drills: [
     { type: 'fillBlank',
-      prompt: '___, wǒmen jiànyì tuīchí zhè ge jìhuà. (Daher schlagen wir vor …)',
+      prompt: '___, wǒmen jiànyì tuīchí zhè ge jìhuà. (Daher schlagen wir vor, diesen Plan zu verschieben.)',
       options: ['Yīncǐ', 'Cǐwài', 'Rán\'ér', 'Shǒuxiān'],
       answer: 'Yīncǐ',
       note: '`yīncǐ` leitet eine Folgerung ein.' },
     { type: 'fillBlank',
-      prompt: '___, zhè zhǒng zuòfǎ yě yǒu fēngxiǎn. (Jedoch …)',
+      prompt: '___, zhè zhǒng zuòfǎ yě yǒu fēngxiǎn. (Jedoch birgt dieses Vorgehen auch Risiken.)',
       options: ['Rán\'ér', 'Yīncǐ', 'Tóngshí', 'Qícì'],
       answer: 'Rán\'ér',
       note: '`rán\'ér` stellt schriftsprachlich einen Gegensatz her.' },
@@ -561,7 +563,7 @@ GrammatikDaten.add([
       answer: 'Lieber wenige sicher beherrschen als viele unsicher streuen.',
       note: 'Falsch eingesetzte Chengyu fallen stärker auf als gar keine.' },
     { type: 'fillBlank',
-      prompt: 'Wǒmen yīnggāi ___, bù néng zhǐ kào cāicè. (Wir sollten sachlich bleiben.)',
+      prompt: 'Wǒmen yīnggāi ___, bù néng zhǐ kào cāicè. (Wir sollten sachlich bleiben und dürfen nicht nur raten.)',
       options: ['shíshìqiúshì', 'luànqībāzāo', 'mǎmǎhūhū', 'bùkěsīyì'],
       answer: 'shíshìqiúshì',
       note: '`shíshìqiúshì` heißt „den Tatsachen entsprechend“.' },
@@ -696,7 +698,7 @@ GrammatikDaten.add([
         'Es gibt keinen Unterschied.'
       ],
       answer: '`ba` vermutet und sucht Bestätigung, `ma` fragt offen.',
-      note: 'Mit `ba` rechnet der Sprecher bereits mit einem Ja.' },
+      note: '„Du bist doch Deutscher, oder?“ gegen „Bist du Deutscher?“ – mit `ba` rechnet der Sprecher bereits mit einem Ja.' },
     { type: 'fillBlank',
       prompt: 'Wǒmen zǒu ___. (Gehen wir doch.)',
       options: ['ba', 'ma', 'ne', 'le'],
