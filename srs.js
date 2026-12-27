@@ -167,6 +167,20 @@
     return tageZwischen(p.nextReviewDate, heute()) >= 0;
   }
 
+  /**
+   * Reihenfolge fürs freie Üben: Fälliges (am längsten Überfälliges zuerst), dann noch
+   * nie Gesehenes, dann der Rest – das schwächste Fach zuerst. Sortiert ist stabil, ein
+   * vorher gemischter Eingang bleibt innerhalb gleicher Dringlichkeit also gemischt.
+   */
+  function nachBedarf(vokabeln) {
+    function rang(v) {
+      var p = progress[v.id];
+      if (!p) return 0;
+      return faellig(v.id) ? -1 - tageZwischen(p.nextReviewDate, heute()) : 1 + p.srsLevel;
+    }
+    return vokabeln.slice().sort(function (a, b) { return rang(a) - rang(b); });
+  }
+
   function gesehen(itemId) { return !!progress[itemId]; }
 
   /** Gilt als gelernt, sobald es Fach 3 erreicht hat (Abstand ≥ 4 Tage). */
@@ -242,7 +256,7 @@
     var plan = {
       wiederholungVokabeln: faelligeV.filter(nochmal).concat(wdhV),
       wiederholungGrammatik: faelligeG.filter(nochmal).concat(wdhG),
-      neueVokabeln: neueV.slice(0, Math.max(0, (einst.dailyNewVocab | 0) - bilanz.neuV)),
+      neueVokabeln: Daten.lernfolge(neueV).slice(0, Math.max(0, (einst.dailyNewVocab | 0) - bilanz.neuV)),
       neueGrammatik: neueG.slice(0, Math.max(0, (einst.dailyNewGrammar | 0) - bilanz.neuG)),
       offenWiederholung: frischeV.length + frischeG.length - wdhV.length - wdhG.length,
       erledigt: bilanz.erledigt
@@ -366,6 +380,7 @@
     eintrag: eintrag,
     bewerten: bewerten,
     faellig: faellig,
+    nachBedarf: nachBedarf,
     gesehen: gesehen,
     gelernt: gelernt,
     vokabelPool: vokabelPool,

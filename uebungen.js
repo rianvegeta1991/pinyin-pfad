@@ -462,8 +462,12 @@
     return karten;
   }
 
+  /** Karten je Themenrunde. Ein ganzes Thema am Stück wären über 100. */
+  var RUNDE = 20;
+
   /**
-   * Freie Übungssitzung über eine Vokabelliste (Vokabeltrainer).
+   * Eine Runde über eine Vokabelliste (Vokabeltrainer): höchstens `RUNDE` Karten,
+   * Fälliges zuerst, dann Neues, dann das Wackligste.
    * Alle paar Karten wird eine Zuordnungsübung eingestreut, weil sie mehrere
    * Wörter auf einmal abfragt und den Ablauf auflockert.
    */
@@ -472,19 +476,21 @@
     var pool = opts.pool || items;
     var formen = opts.formen || null;
     var karten = [];
-    var rest = mischen(items);
+    var rest = SRS.nachBedarf(mischen(items));
 
     var zuordnungAlle = opts.zuordnung === false ? 0 : 5;
     var seitZuordnung = 0;
     var puffer = [];
 
     rest.forEach(function (v) {
+      if (karten.length >= RUNDE) return;
       karten.push({ itemId: v.id, itemType: 'vocab', neu: !SRS.gesehen(v.id),
                     uebung: fuerVokabel(v, pool, { formen: formen }) });
       /* Nur eindeutig zuordenbare Wörter in dieselbe Gruppe. */
       if (!puffer.some(function (w) { return verwechselbar(w, v); })) puffer.push(v);
       seitZuordnung++;
-      if (zuordnungAlle && seitZuordnung >= zuordnungAlle && puffer.length >= 4) {
+      if (zuordnungAlle && seitZuordnung >= zuordnungAlle && puffer.length >= 4 &&
+          karten.length < RUNDE) {
         var gruppe = puffer.slice(-4);
         puffer = [];
         karten.push({ itemId: gruppe[0].id, itemType: 'vocab', neu: false,
@@ -505,6 +511,7 @@
 
   global.Uebungen = {
     VOKABEL_FORMEN: VOKABEL_FORMEN,
+    RUNDE: RUNDE,
     mischen: mischen,
     fuerVokabel: fuerVokabel,
     fuerGrammatik: fuerGrammatik,

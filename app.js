@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.3';
+  var APP_VERSION = '1.4';
 
   /* ---------- kleine Helfer ---------- */
 
@@ -270,13 +270,24 @@
     blattAuf('bl-thema');
   }
 
+  function themaRunde() {
+    rueckkehr = 'vokabeln';
+    sessionStarten(Uebungen.sessionAusVokabeln(themaWorte(), { pool: SRS.vokabelPool() }), themaAktiv.name);
+  }
+
+  /** Gibt es im Thema noch Fälliges oder nie Gesehenes? Dann lohnt eine weitere Runde. */
+  function themaOffen() {
+    return themaWorte().filter(function (v) { return !SRS.gesehen(v.id) || SRS.faellig(v.id); }).length;
+  }
+
   function themaWorte() { return Daten.nachThema(themaAktiv.id, themaFilter); }
 
   function themaZahl() {
     var w = themaWorte();
     var gelernt = w.filter(function (v) { return SRS.gelernt(v.id); }).length;
     var neu = w.filter(function (v) { return !SRS.gesehen(v.id); }).length;
-    $('#th-zahl').textContent = w.length + ' Wörter · ' + gelernt + ' gefestigt · ' + neu + ' noch nie gesehen';
+    $('#th-zahl').textContent = w.length + ' Wörter · ' + gelernt + ' gefestigt · ' + neu + ' noch nie gesehen' +
+      (w.length > Uebungen.RUNDE ? ' · Runden zu ' + Uebungen.RUNDE + ' Karten, Fälliges zuerst' : '');
     $('#btn-th-start').disabled = w.length === 0;
     if ($('#th-liste').style.display !== 'none') themaListe();
   }
@@ -942,6 +953,11 @@
     var fertig = el('button', 'knopf zweit', 'Fertig');
     fertig.onclick = sessionBeenden;
     reihe.appendChild(fertig);
+    if (rueckkehr === 'vokabeln' && themaOffen()) {
+      var runde = el('button', 'knopf', 'Nächste Runde');
+      runde.onclick = themaRunde;
+      reihe.appendChild(runde);
+    }
     if (offen > 0 && rueckkehr === 'heute') {
       var weiter = el('button', 'knopf', 'Weitermachen');
       weiter.onclick = heuteStarten;
@@ -1107,11 +1123,9 @@
     });
 
     $('#btn-th-start').onclick = function () {
-      var w = themaWorte();
-      if (!w.length) return;
+      if (!themaWorte().length) return;
       blattZu('bl-thema');
-      rueckkehr = 'vokabeln';
-      sessionStarten(Uebungen.sessionAusVokabeln(w, { pool: SRS.vokabelPool() }), themaAktiv.name);
+      themaRunde();
     };
     $('#btn-th-liste').onclick = function () {
       var l = $('#th-liste');

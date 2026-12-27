@@ -173,6 +173,14 @@ Tagesplan: erst Fälliges (am längsten Überfälliges zuerst, bei Gleichstand d
 niedrigere Fach), dann Neues bis zum Limit. **Fällige Grammatik hat Vorrang vor
 fälligen Vokabeln** – es gibt viel weniger davon, sonst fällt sie hinten runter.
 
+**Neue Wörter kommen quer durch die Themen** (`Daten.lernfolge`, seit v1.4): Niveau für
+Niveau, darin nach der anteiligen Stelle im Thema sortiert. Ohne Zufall – die Auswahl muss
+über den Tag stehen bleiben.
+
+**Themenrunden** haben höchstens `Uebungen.RUNDE` (20) Karten: Fälliges, dann nie Gesehenes,
+dann das schwächste Fach (`SRS.nachBedarf`). Wiederholungen von Fehlern kommen obendrauf.
+„Nächste Runde“ erscheint, solange im Thema etwas fällig oder neu ist.
+
 Datum immer über `SRS.heute()` / `tag()`, **nie über `toISOString()`** – das rechnet
 in UTC um und verschiebt den Tageswechsel je nach Zeitzone um Stunden.
 

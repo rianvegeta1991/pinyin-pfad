@@ -141,6 +141,31 @@
     return vokabeln;
   }
 
+  /**
+   * Lernreihenfolge für neue Wörter: Niveau für Niveau, darin alle Themen gemischt.
+   * Jedes Wort bekommt seine Stelle im eigenen Thema als Anteil (0–1); danach sortiert
+   * verteilen sich große und kleine Themen gleichmäßig bis zum Schluss. Innerhalb eines
+   * Themas bleibt die Reihenfolge der Datei („eins, zwei, drei“). Bewusst ohne Zufall:
+   * die Liste muss über den Tag gleich bleiben, sonst wechselt das Pensum beim Neuladen.
+   */
+  var stelle = null;
+  function lernfolge(liste) {
+    if (!stelle) {
+      var anzahl = {}, lfd = {};
+      bauen().forEach(function (v) {
+        var k = v.level + v.topicId;
+        anzahl[k] = (anzahl[k] || 0) + 1;
+      });
+      stelle = {};
+      vokabeln.forEach(function (v) {
+        var k = v.level + v.topicId;
+        lfd[k] = (lfd[k] || 0) + 1;
+        stelle[v.id] = LEVELS.indexOf(v.level) + (lfd[k] - 0.5) / anzahl[k];
+      });
+    }
+    return liste.slice().sort(function (a, b) { return stelle[a.id] - stelle[b.id]; });
+  }
+
   function alle() { return bauen(); }
 
   function vokabel(id) { bauen(); return nachId[id] || null; }
@@ -201,6 +226,7 @@
     THEMEN: THEMEN,
     alle: alle,
     vokabel: vokabel,
+    lernfolge: lernfolge,
     thema: thema,
     nachThema: nachThema,
     nachLevel: nachLevel,
